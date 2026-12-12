@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://discord.gg/X7RB379b8"><img alt="Join our Discord" src="https://img.shields.io/badge/join-Discord-5865F2?logo=discord&logoColor=white"></a>
+  <a href="https://discord.gg/N3qVCDHfEw"><img alt="Join our Discord" src="https://img.shields.io/badge/join-Discord-5865F2?logo=discord&logoColor=white"></a>
   <img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue">
 </p>
 
