@@ -14,11 +14,13 @@ use gannet_core::alerts::{Settings, error_messages, live};
 use serde_json::{Map, Value, json};
 
 use crate::bot::{Place, Reply};
-use crate::monitor::{Ready, Slack, time_text};
+use crate::monitor::{Destination, Ready, time_text};
 
 const GATHER: Duration = Duration::from_secs(3);
 const WEBHOOK_LATER: Duration = Duration::from_secs(300);
 const OFTEN: Duration = Duration::from_millis(200);
+/// The addresses and tokens dbt has no need to see.
+const SECRETS: [&str; 3] = ["GANNET_SLACK_TOKEN", "GANNET_SLACK_WEBHOOK", "GANNET_GOOGLE_CHAT_WEBHOOK"];
 
 type LateErrors = Vec<(Option<String>, Vec<(String, String)>)>;
 
@@ -52,7 +54,10 @@ pub fn run(command: &[String], ready: Ready, settings: Settings, work_dir: &Path
     let telemetry = work.join("telemetry.jsonl");
 
     let mut start = Command::new(&command[0]);
-    start.args(&command[1..]).env_remove("GANNET_SLACK_TOKEN").env_remove("GANNET_SLACK_WEBHOOK");
+    start.args(&command[1..]);
+    for secret in SECRETS {
+        start.env_remove(secret);
+    }
     if v1 {
         start.env("DBT_LOG_FORMAT", "json").env("DBT_LOG_FORMAT_FILE", "text").stdout(Stdio::piped());
     } else {
@@ -65,6 +70,7 @@ pub fn run(command: &[String], ready: Ready, settings: Settings, work_dir: &Path
         work: work.clone(),
     };
     let full_refresh = args.iter().any(|arg| arg == "--full-refresh" || arg == "-f");
+    let name = ready.chat.name();
     let teller = Teller::new(ready, settings, project, full_refresh);
     let (events, received) = channel();
     let mut child = start.spawn().map_err(|error| format!("cannot start {}: {error}", command[0]))?;
@@ -80,10 +86,10 @@ pub fn run(command: &[String], ready: Ready, settings: Settings, work_dir: &Path
 
     match (read?, teller.sent, teller.failed) {
         (false, ..) => eprintln!("gannet listen: could not read dbt's results, so nothing was sent."),
-        (_, 0, 0) => eprintln!("gannet listen: nothing to tell Slack."),
-        (_, sent, 0) => eprintln!("gannet listen: sent {sent} failures and warnings to Slack."),
+        (_, 0, 0) => eprintln!("gannet listen: nothing to tell {name}."),
+        (_, sent, 0) => eprintln!("gannet listen: sent {sent} failures and warnings to {name}."),
         (_, sent, failed) => {
-            eprintln!("gannet listen: sent {sent} failures and warnings to Slack; {failed} could not be sent.")
+            eprintln!("gannet listen: sent {sent} failures and warnings to {name}; {failed} could not be sent.")
         }
     }
     Ok(status.code().and_then(|code| u8::try_from(code).ok()).unwrap_or(1))
@@ -150,12 +156,13 @@ impl Project {
                 command.args([names[0], given]);
             }
         }
+        for secret in SECRETS {
+            command.env_remove(secret);
+        }
         let done = command
             .env("DBT_TARGET_PATH", self.work.join("target"))
             .env("DBT_LOG_PATH", self.work.join("logs"))
             .env_remove("DBT_OTEL_FILE_NAME")
-            .env_remove("GANNET_SLACK_TOKEN")
-            .env_remove("GANNET_SLACK_WEBHOOK")
             .output()
             .map_err(|error| error.to_string())?;
         if !done.status.success() {
@@ -405,7 +412,9 @@ impl Teller {
                 _ => {}
             }
             if due.is_none() && !self.waiting.is_empty() {
-                let later = matches!(self.ready.slack, Slack::Webhook(_)) && self.sent + self.failed > 0;
+                // A webhook's messages cannot be threaded here, so the later ones are sent together.
+                let webhook = matches!(self.ready.chat, Destination::SlackWebhook(_) | Destination::GoogleChat(_));
+                let later = webhook && self.sent + self.failed > 0;
                 due = Some(Instant::now() + if later { self.webhook_later } else { self.gather });
             }
             if over || due.is_some_and(|due| Instant::now() >= due) {
@@ -453,7 +462,7 @@ impl Teller {
         for message in messages {
             let thread = self.threads.get(&message.channel).cloned();
             let reply = thread.as_ref().map(|to| Reply { to, in_channel: true });
-            match self.ready.slack.send_in(message.channel.as_deref(), &message.body, reply) {
+            match self.ready.chat.send_in(message.channel.as_deref(), &message.body, reply) {
                 Ok(place) => {
                     if let Some(place) = place {
                         self.threads.entry(message.channel.clone()).or_insert(place);
@@ -466,7 +475,7 @@ impl Teller {
                     self.owed.extend(owed.map(|id| (id.clone(), message.channel.clone())));
                 }
                 Err(error) => {
-                    eprintln!("gannet listen: could not send to Slack: {error}");
+                    eprintln!("gannet listen: could not send to {}: {error}", self.ready.chat.name());
                     self.failed += message.ids.len();
                 }
             }
@@ -488,9 +497,9 @@ impl Teller {
         for (channel, errors) in channels {
             let thread = self.threads.get(&channel).cloned();
             let reply = thread.as_ref().map(|to| Reply { to, in_channel: false });
-            let sent = self.ready.slack.send_in(channel.as_deref(), &error_messages(&errors), reply);
+            let sent = self.ready.chat.send_in(channel.as_deref(), &error_messages(&errors), reply);
             if let Err(error) = sent {
-                eprintln!("gannet listen: could not send to Slack: {error}");
+                eprintln!("gannet listen: could not send to {}: {error}", self.ready.chat.name());
             }
         }
     }
@@ -622,9 +631,9 @@ mod tests {
         }
     }
 
-    fn teller(slack: Slack) -> Teller {
+    fn teller(chat: Destination) -> Teller {
         let project = Project { dbt: vec![], args: vec![], started: SystemTime::now(), work: PathBuf::new() };
-        let mut teller = Teller::new(Ready { slack, zone: None }, Settings::default(), project, false);
+        let mut teller = Teller::new(Ready { chat, zone: None }, Settings::default(), project, false);
         teller.manifest = Some(manifest());
         teller.gather = Duration::ZERO;
         teller.webhook_later = Duration::from_secs(3600);
@@ -642,25 +651,27 @@ mod tests {
 
     #[test]
     fn a_webhook_gets_the_first_at_once_and_the_rest_together() {
-        let (at, server) = serve(vec![("200 OK", "ok"), ("200 OK", "ok")]);
-        let events = vec![
-            failed("test.shop.not_null_people_email.1", "fail"),
-            failed("test.shop.custom", "warn"),
-            failed("model.shop.people", "error"),
-            failed("test.shop.custom", "warn"),
-        ];
-        let teller = told(teller(Slack::Webhook(Webhook::new(&at).unwrap())), events);
-        let requests = server.join().unwrap();
-        assert!(requests[0].contains("not_null") && !requests[0].contains("custom"));
-        assert!(requests[1].contains("2 issues detected"), "{}", requests[1]);
-        assert_eq!((teller.sent, teller.failed), (3, 0));
+        for chat in [Destination::SlackWebhook, Destination::GoogleChat] {
+            let (at, server) = serve(vec![("200 OK", "ok"), ("200 OK", "ok")]);
+            let events = vec![
+                failed("test.shop.not_null_people_email.1", "fail"),
+                failed("test.shop.custom", "warn"),
+                failed("model.shop.people", "error"),
+                failed("test.shop.custom", "warn"),
+            ];
+            let teller = told(teller(chat(Webhook::new("a chat", &at).unwrap())), events);
+            let requests = server.join().unwrap();
+            assert!(requests[0].contains("not_null") && !requests[0].contains("custom"));
+            assert!(requests[1].contains("2 issues detected"), "{}", requests[1]);
+            assert_eq!((teller.sent, teller.failed), (3, 0));
+        }
     }
 
     #[test]
     fn a_bot_puts_later_ones_in_the_thread_with_late_errors() {
         let first = ("200 OK", r#"{"ok":true,"channel":"C1","ts":"11.5"}"#);
         let (api, server) = serve(vec![first, first, first]);
-        let slack = Slack::Bot { bot: Box::new(Bot::at(&api, "SECRET")), channel: "data".into() };
+        let slack = Destination::SlackBot { bot: Box::new(Bot::at(&api, "SECRET")), channel: "data".into() };
         let events = vec![
             failed("test.shop.not_null_people_email.1", "fail"),
             failed("model.shop.people", "error"),

@@ -1,5 +1,5 @@
 use chrono::NaiveDate;
-use gannet_core::alerts::{Filters, Settings, plan, slack};
+use gannet_core::alerts::{Filters, Settings, google_chat, plan, slack};
 use serde_json::{Value, json};
 
 fn settings(options: &Value) -> Settings {
@@ -58,6 +58,10 @@ fn does_what_is_expected() {
             assert_eq!(channel, expected["channel"], "{name}: {:?}", message.ids);
             let body = slack::format(&message.body, &mut |who| mentions[who].as_str().map(str::to_owned));
             assert_eq!(body, expected["body"], "{name}: {:?}", message.ids);
+            let card = google_chat::format(&message.body);
+            let widgets = card["cardsV2"][0]["card"]["sections"][0]["widgets"].as_array().unwrap();
+            assert!(!widgets.is_empty() && widgets.len() <= 100, "{name}: {:?}", message.ids);
+            assert!(card.to_string().len() <= 32_000, "{name}: {:?}", message.ids);
         }
     }
 }

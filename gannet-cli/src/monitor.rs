@@ -2,7 +2,7 @@ use std::error::Error;
 
 use chrono::{Local, NaiveDateTime, TimeZone, Utc};
 use chrono_tz::Tz;
-use gannet_core::alerts::{Body, Settings, health_check, plan, slack};
+use gannet_core::alerts::{Body, Settings, google_chat, health_check, plan, slack};
 use serde_json::{Value, json};
 
 use crate::bot::{Bot, Place, Reply};
@@ -17,6 +17,7 @@ pub struct Options {
     pub webhook: Option<String>,
     pub token: Option<String>,
     pub channel: Option<String>,
+    pub google_chat: Option<String>,
     pub days_back: u32,
     pub timezone: Option<String>,
     pub test: bool,
@@ -29,6 +30,7 @@ impl Default for Options {
             webhook: None,
             token: None,
             channel: None,
+            google_chat: None,
             days_back: 1,
             timezone: None,
             test: false,
@@ -38,16 +40,25 @@ impl Default for Options {
 }
 
 pub struct Ready {
-    pub(crate) slack: Slack,
+    pub(crate) chat: Destination,
     pub(crate) zone: Option<Tz>,
 }
 
-pub(crate) enum Slack {
-    Webhook(Webhook),
-    Bot { bot: Box<Bot>, channel: String },
+/// Where the alerts go.
+pub(crate) enum Destination {
+    SlackWebhook(Webhook),
+    SlackBot { bot: Box<Bot>, channel: String },
+    GoogleChat(Webhook),
 }
 
-impl Slack {
+impl Destination {
+    pub(crate) fn name(&self) -> &'static str {
+        match self {
+            Destination::SlackWebhook(_) | Destination::SlackBot { .. } => "Slack",
+            Destination::GoogleChat(_) => "Google Chat",
+        }
+    }
+
     fn send(&mut self, channel: Option<&str>, body: &Body) -> Result<(), String> {
         self.send_in(channel, body, None).map(drop)
     }
@@ -59,8 +70,9 @@ impl Slack {
         reply: Option<Reply>,
     ) -> Result<Option<Place>, String> {
         match self {
-            Slack::Webhook(webhook) => webhook.post(&slack::format(body, &mut |_| None)).map(|()| None),
-            Slack::Bot { bot, channel: usual } => {
+            Destination::SlackWebhook(webhook) => webhook.post(&slack::format(body, &mut |_| None)).map(|()| None),
+            Destination::GoogleChat(webhook) => webhook.post(&google_chat::format(body)).map(|()| None),
+            Destination::SlackBot { bot, channel: usual } => {
                 let channel = reply.as_ref().map_or_else(|| channel.unwrap_or(usual), |reply| &reply.to.channel);
                 bot.send_in(channel, body, reply).map(Some)
             }
@@ -68,22 +80,29 @@ impl Slack {
     }
 }
 
-fn slack_of(options: &Options) -> Result<Slack, String> {
+fn destination_of(options: &Options) -> Result<Destination, String> {
     let given = |value: &Option<String>| value.clone().filter(|text| !text.is_empty());
-    match (given(&options.token), given(&options.webhook)) {
-        (Some(token), _) => Ok(Slack::Bot {
+    let (token, webhook) = (given(&options.token), given(&options.webhook));
+    if let Some(address) = given(&options.google_chat) {
+        if token.is_some() || webhook.is_some() {
+            return Err("Both Slack and Google Chat are set up: give only one, to know where to send.".into());
+        }
+        return Ok(Destination::GoogleChat(Webhook::new("Google Chat", &address)?));
+    }
+    match (token, webhook) {
+        (Some(token), _) => Ok(Destination::SlackBot {
             bot: Box::new(Bot::new(&token)),
             channel: given(&options.channel).ok_or("A Slack token needs a channel: --slack-channel-name.")?,
         }),
-        (None, Some(address)) => Ok(Slack::Webhook(Webhook::new(&address)?)),
-        (None, None) => {
-            Err("Slack is not set up: give --slack-webhook, or --slack-token and --slack-channel-name.".into())
-        }
+        (None, Some(address)) => Ok(Destination::SlackWebhook(Webhook::new("Slack", &address)?)),
+        (None, None) => Err("Nowhere to send alerts: give --slack-webhook, --google-chat-webhook, or \
+                             --slack-token and --slack-channel-name."
+            .into()),
     }
 }
 
 pub fn check(options: &Options) -> Result<Ready, String> {
-    let slack = slack_of(options)?;
+    let chat = destination_of(options)?;
     let zone = match &options.timezone {
         Some(name) => Some(
             name.parse()
@@ -91,7 +110,7 @@ pub fn check(options: &Options) -> Result<Ready, String> {
         ),
         None => iana_time_zone::get_timezone().ok().and_then(|name| name.parse().ok()),
     };
-    Ok(Ready { slack, zone })
+    Ok(Ready { chat, zone })
 }
 
 pub(crate) fn time_text(zone: Option<Tz>, utc: NaiveDateTime, named: bool) -> String {
@@ -129,7 +148,7 @@ pub fn run(
 
     let (mut sent, mut failed) = (Vec::new(), 0);
     for message in &found.send {
-        match ready.slack.send(message.channel.as_deref(), &message.body) {
+        match ready.chat.send(message.channel.as_deref(), &message.body) {
             Ok(()) => sent.extend(message.ids.iter().cloned()),
             Err(error) => {
                 eprintln!("Could not send the alert {}: {error}", message.ids.join(", "));
@@ -142,7 +161,7 @@ pub fn run(
 
     if options.test && found.send.is_empty() {
         let now = Local::now().format("%Y-%m-%d %H:%M").to_string();
-        ready.slack.send(None, &health_check(&now))?;
+        ready.chat.send(None, &health_check(&now))?;
         println!("Sent a test message.");
     }
     println!(
@@ -223,7 +242,7 @@ mod tests {
     fn sends_a_token_s_message_where_the_project_says() {
         let ok = ("200 OK", r#"{"ok":true}"#);
         let (api, server) = serve(vec![ok, ok]);
-        let mut slack = Slack::Bot {
+        let mut slack = Destination::SlackBot {
             bot: Box::new(Bot::at(&api, "SECRET")),
             channel: "usual".into(),
         };
@@ -235,16 +254,39 @@ mod tests {
     }
 
     #[test]
+    fn sends_a_card_to_google_chat() {
+        let (at, server) = serve(vec![("200 OK", "{}")]);
+        let address = format!("{at}/v1/spaces/A/messages?key=k&token=t");
+        let options = Options { google_chat: Some(address), ..Options::default() };
+        let mut chat = destination_of(&options).unwrap();
+        assert_eq!(chat.name(), "Google Chat");
+        chat.send(Some("finance"), &health_check("now")).unwrap();
+        let requests = server.join().unwrap();
+        assert!(requests[0].starts_with("POST /v1/spaces/A/messages?key=k&token=t "), "{}", requests[0]);
+        assert!(requests[0].contains(r#""cardsV2""#) && requests[0].contains("Gannet monitor ran successfully"));
+    }
+
+    #[test]
+    fn google_chat_and_slack_are_not_both_taken() {
+        let options = Options {
+            webhook: Some("https://example.com/hook".into()),
+            google_chat: Some("https://example.com/chat".into()),
+            ..Options::default()
+        };
+        assert!(destination_of(&options).is_err());
+    }
+
+    #[test]
     fn a_token_wins_over_a_webhook_and_needs_a_channel() {
         let mut options = Options {
             webhook: Some("https://example.com/hook".into()),
             token: Some("xoxb-made-up".into()),
             ..Options::default()
         };
-        assert!(slack_of(&options).is_err(), "no channel");
+        assert!(destination_of(&options).is_err(), "no channel");
         options.channel = Some("data".into());
-        assert!(matches!(slack_of(&options), Ok(Slack::Bot { .. })));
+        assert!(matches!(destination_of(&options), Ok(Destination::SlackBot { .. })));
         options.token = Some(String::new());
-        assert!(matches!(slack_of(&options), Ok(Slack::Webhook(_))));
+        assert!(matches!(destination_of(&options), Ok(Destination::SlackWebhook(_))));
     }
 }

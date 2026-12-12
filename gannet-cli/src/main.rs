@@ -79,11 +79,13 @@ is 7 here) and:
                             instead of the file (default false)
   --report-url <address>    S3 and Google: the link to post in place of the bucket's own
 
-monitor: sends new test, model and source freshness failures to Slack, once each.
+monitor: sends new test, model and source freshness failures to Slack or Google Chat, once each.
   --slack-webhook <address> default: GANNET_SLACK_WEBHOOK
   --slack-token <token>     a Slack app's bot token, default: GANNET_SLACK_TOKEN. Used instead of
                             a webhook; it can mention people and use `meta.channel`
   --slack-channel-name <n>  where a token's messages go, unless `meta.channel` says
+  --google-chat-webhook <address>  a Google Chat space's webhook, instead of Slack,
+                            default: GANNET_GOOGLE_CHAT_WEBHOOK
   --days-back <number>      how far back to look for failures (default 1)
   --env <name>              shown in messages when not dev
   --filters <name:values>   send only these: tags:, owners:, models:, statuses: or
@@ -98,10 +100,11 @@ monitor: sends new test, model and source freshness failures to Slack, once each
   --maximum-columns-in-alert-samples <n>  wider rows are shown as JSON (default 4)
   --test <bool>             send a test message when there is nothing to alert on
 
-listen: runs your dbt command, and tells Slack while dbt is still running when a test or model fails.
-It needs no Gannet package. Example: gannet listen -- dbt build --target prod
-  --slack-webhook, --slack-token, --slack-channel-name, --env, --filters, --excludes, --timezone and
-  --override-dbt-project-config, as for monitor. --work-dir too. dbt's own options go after --.
+listen: runs your dbt command, and tells Slack or Google Chat while dbt is still running when a test or
+model fails. It needs no Gannet package. Example: gannet listen -- dbt build --target prod
+  --slack-webhook, --slack-token, --slack-channel-name, --google-chat-webhook, --env, --filters,
+  --excludes, --timezone and --override-dbt-project-config, as for monitor. --work-dir too. dbt's own
+  options go after --.
 
 debug: checks that dbt can read Gannet's tables.
 
@@ -318,6 +321,9 @@ fn options(mut args: impl Iterator<Item = String>) -> Result<Options, String> {
             ("--slack-webhook", Task::Monitor(monitor) | Task::Listen { monitor, .. }) => monitor.webhook = Some(value),
             ("--slack-token", Task::Monitor(monitor) | Task::Listen { monitor, .. }) => monitor.token = Some(value),
             ("--slack-channel-name", Task::Monitor(monitor) | Task::Listen { monitor, .. }) => monitor.channel = Some(value),
+            ("--google-chat-webhook", Task::Monitor(monitor) | Task::Listen { monitor, .. }) => {
+                monitor.google_chat = Some(value)
+            }
             ("--days-back", Task::Monitor(monitor)) => {
                 monitor.days_back = value.parse().map_err(|_| number(&value))?
             }
@@ -370,6 +376,8 @@ fn options(mut args: impl Iterator<Item = String>) -> Result<Options, String> {
         monitor.settings.filters = Filters::from_options(&filters, &excludes)?;
         monitor.webhook = monitor.webhook.take().or_else(|| env::var("GANNET_SLACK_WEBHOOK").ok());
         monitor.token = monitor.token.take().or_else(|| env::var("GANNET_SLACK_TOKEN").ok());
+        let google_chat = || env::var("GANNET_GOOGLE_CHAT_WEBHOOK").ok();
+        monitor.google_chat = monitor.google_chat.take().or_else(google_chat);
     }
     if let Task::Report(report) = &mut task
         && let Some(send) = &mut report.send
@@ -759,6 +767,11 @@ mod tests {
         assert_eq!(monitor.channel.as_deref(), Some("data"));
         assert!(given(&[&command[..], &["--filters", "colour:red"]].concat()).is_err());
         assert!(given(&[&command[..], &["--group-by", "owner"]].concat()).is_err());
+        let chat = ["monitor", "--package", "p", "--work-dir", "w", "--google-chat-webhook", "https://y"];
+        let Task::Monitor(monitor) = given(&chat).unwrap().task else {
+            panic!("not monitor");
+        };
+        assert_eq!(monitor.google_chat.as_deref(), Some("https://y"));
     }
 
     #[test]

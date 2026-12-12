@@ -2,6 +2,7 @@ mod builder;
 mod data;
 mod filters;
 mod text;
+pub mod google_chat;
 pub mod slack;
 
 use std::collections::{HashMap, HashSet};
