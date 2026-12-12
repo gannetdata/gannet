@@ -140,6 +140,11 @@ holds your SQL, table names and those sample rows: treat it like your data.
 
 `demo/gannet_social/` is a made-up social app on DuckDB, with problems planted on purpose. See its README.
 
+## Contributing
+
+Contributions are welcome, see the [contribution guidelines](CONTRIBUTING.md). To report a security problem, see the
+[security policy](SECURITY.md).
+
 ## Licence
 
 Apache License 2.0, see `LICENSE`. `NOTICE` holds the notices, and `THIRD-PARTY-NOTICES.txt` the licences
