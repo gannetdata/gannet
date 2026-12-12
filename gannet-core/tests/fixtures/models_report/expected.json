@@ -1,0 +1,482 @@
+{
+ "models": {
+  "model.shop.orders": {
+   "name": "orders",
+   "unique_id": "model.shop.orders",
+   "owners": [
+    "@a",
+    "@b"
+   ],
+   "tags": [
+    "finance"
+   ],
+   "package_name": "shop",
+   "description": "",
+   "full_path": "models/marts/orders.sql",
+   "meta": {
+    "critical": true,
+    "n": 1.5
+   },
+   "materialization": "incremental",
+   "database_name": "Warehouse",
+   "schema_name": "Shop",
+   "table_name": "Orders",
+   "patch_path": "shop://models\\schema.yml",
+   "model_name": "orders",
+   "normalized_full_path": "shop/models/marts/orders.sql",
+   "fqn": "warehouse.shop.orders",
+   "artifact_type": "model"
+  },
+  "model.shop.daily": {
+   "name": "daily",
+   "unique_id": "model.shop.daily",
+   "owners": [],
+   "tags": [],
+   "package_name": "shop",
+   "description": null,
+   "full_path": "models/marts/daily.sql",
+   "meta": {},
+   "materialization": "view",
+   "database_name": "Warehouse",
+   "schema_name": "Shop",
+   "table_name": "Daily",
+   "patch_path": null,
+   "model_name": "daily",
+   "normalized_full_path": "shop/models/marts/daily.sql",
+   "fqn": "warehouse.shop.daily",
+   "artifact_type": "model"
+  },
+  "model.shop.helper": {
+   "name": "helper",
+   "unique_id": "model.shop.helper",
+   "owners": [],
+   "tags": [],
+   "package_name": "shop",
+   "description": "",
+   "full_path": "models/marts/helper.sql",
+   "meta": {},
+   "materialization": "ephemeral",
+   "database_name": "",
+   "schema_name": "Shop",
+   "table_name": "Helper",
+   "patch_path": null,
+   "model_name": "helper",
+   "normalized_full_path": "shop/models/marts/helper.sql",
+   "fqn": ".shop.helper",
+   "artifact_type": "model"
+  },
+  "model.shop.helper_two": {
+   "name": "helper_two",
+   "unique_id": "model.shop.helper_two",
+   "owners": [],
+   "tags": [],
+   "package_name": "shop",
+   "description": "",
+   "full_path": "models/marts/helper_two.sql",
+   "meta": {},
+   "materialization": "ephemeral",
+   "database_name": "Warehouse",
+   "schema_name": "Shop",
+   "table_name": "Helper_Two",
+   "patch_path": null,
+   "model_name": "helper_two",
+   "normalized_full_path": "shop/models/marts/helper_two.sql",
+   "fqn": "warehouse.shop.helper_two",
+   "artifact_type": "model"
+  },
+  "source.shop.raw_orders": {
+   "name": "raw_orders",
+   "unique_id": "source.shop.raw_orders",
+   "owners": [],
+   "tags": [],
+   "package_name": "shop",
+   "description": "",
+   "full_path": "models/sources.yml",
+   "meta": {
+    "owner": [
+     "@a"
+    ]
+   },
+   "materialization": null,
+   "source_name": "raw",
+   "database_name": "Warehouse",
+   "schema_name": "Shop",
+   "table_name": "Raw_Orders",
+   "model_name": "raw_orders",
+   "normalized_full_path": "shop/sources/sources.yml",
+   "fqn": "warehouse.shop.raw_orders",
+   "artifact_type": "source"
+  },
+  "exposure.shop.weekly": {
+   "name": "weekly",
+   "unique_id": "exposure.shop.weekly",
+   "owners": [
+    "A Team"
+   ],
+   "tags": [
+    "bi"
+   ],
+   "package_name": "shop",
+   "description": "Made up.",
+   "full_path": "models/exposures.yml",
+   "meta": {
+    "platform": "Tableau",
+    "path": "By Week/Sales"
+   },
+   "materialization": null,
+   "label": "Weekly Orders",
+   "url": "https://example.invalid",
+   "type": "dashboard",
+   "maturity": "low",
+   "depends_on_nodes": [
+    "model.shop.orders"
+   ],
+   "owner": null,
+   "raw_queries": [
+    "select 1",
+    "select 2"
+   ],
+   "model_name": "weekly",
+   "normalized_full_path": "Tableau/By Week/Sales/Weekly Orders",
+   "fqn": "By Week/Sales/Weekly Orders",
+   "artifact_type": "exposure"
+  },
+  "exposure.shop.on_exposure": {
+   "name": "on_exposure",
+   "unique_id": "exposure.shop.on_exposure",
+   "owners": [],
+   "tags": [
+    "bi"
+   ],
+   "package_name": "shop",
+   "description": "Made up.",
+   "full_path": "models/exposures.yml",
+   "meta": {},
+   "materialization": null,
+   "label": null,
+   "url": "https://example.invalid",
+   "type": "dashboard",
+   "maturity": "low",
+   "depends_on_nodes": [
+    "exposure.shop.weekly"
+   ],
+   "owner": null,
+   "raw_queries": null,
+   "model_name": "on_exposure",
+   "normalized_full_path": "shop/exposures/exposures.yml",
+   "fqn": "on_exposure",
+   "artifact_type": "exposure"
+  },
+  "exposure.shop.with_owner": {
+   "name": "with_owner",
+   "unique_id": "exposure.shop.with_owner",
+   "owners": [
+    "A Team"
+   ],
+   "tags": [
+    "bi"
+   ],
+   "package_name": "shop",
+   "description": "Made up.",
+   "full_path": "models/exposures.yml",
+   "meta": {
+    "path": "x"
+   },
+   "materialization": null,
+   "label": null,
+   "url": "https://example.invalid",
+   "type": "dashboard",
+   "maturity": "low",
+   "depends_on_nodes": [
+    "seed.shop.countries"
+   ],
+   "owner": {
+    "name": "Data Team",
+    "email": null
+   },
+   "raw_queries": null,
+   "model_name": "with_owner",
+   "normalized_full_path": "shop/exposures/exposures.yml",
+   "fqn": "x/with_owner",
+   "artifact_type": "exposure"
+  },
+  "seed.shop.countries": {
+   "name": "countries",
+   "unique_id": "seed.shop.countries",
+   "owners": [],
+   "tags": [],
+   "package_name": "shop",
+   "description": "",
+   "full_path": "seeds/ref/countries.csv",
+   "meta": {},
+   "materialization": null,
+   "database_name": "Warehouse",
+   "schema_name": "Shop",
+   "table_name": "Countries",
+   "model_name": "countries",
+   "normalized_full_path": "shop/seeds/ref/countries.csv",
+   "fqn": "warehouse.shop.countries",
+   "artifact_type": "seed"
+  },
+  "seed.shop.no_database": {
+   "name": "No_Database",
+   "unique_id": "seed.shop.no_database",
+   "owners": [],
+   "tags": [],
+   "package_name": "shop",
+   "description": "",
+   "full_path": "",
+   "meta": {},
+   "materialization": null,
+   "database_name": null,
+   "schema_name": "Shop",
+   "table_name": "No_Database",
+   "model_name": "No_Database",
+   "normalized_full_path": "shop/seeds",
+   "fqn": "no_database",
+   "artifact_type": "seed"
+  },
+  "snapshot.shop.orders_history": {
+   "name": "orders_history",
+   "unique_id": "snapshot.shop.orders_history",
+   "owners": [],
+   "tags": [],
+   "package_name": "shop",
+   "description": "",
+   "full_path": "snapshots/orders_history.sql",
+   "meta": {
+    "owner": "@a"
+   },
+   "materialization": "snapshot",
+   "database_name": "Warehouse",
+   "schema_name": "Shop",
+   "depends_on_macros": "[]",
+   "depends_on_nodes": "[]",
+   "path": "orders_history.sql",
+   "patch_path": null,
+   "generated_at": "2026-12-01 10:00:00",
+   "unique_key": "id",
+   "incremental_strategy": null,
+   "table_name": "Orders_History",
+   "model_name": "orders_history",
+   "normalized_full_path": "shop/snapshots/orders_history.sql",
+   "fqn": "warehouse.shop.orders_history",
+   "artifact_type": "snapshot"
+  }
+ },
+ "coverages": {
+  "model.shop.orders": {
+   "table_tests": 1,
+   "column_tests": 3
+  },
+  "model.shop.daily": {
+   "table_tests": 0,
+   "column_tests": 0
+  }
+ },
+ "model_runs": [
+  {
+   "unique_id": "model.shop.orders",
+   "schema": "Shop",
+   "name": "orders",
+   "status": "success",
+   "last_exec_time": 30.5,
+   "median_exec_time": 13.0,
+   "compiled_code": "select 1",
+   "last_generated_at": "2026-12-04T09:00:00+00:00",
+   "exec_time_change_rate": 134.6153846153846,
+   "totals": {
+    "errors": 1,
+    "success": 4
+   },
+   "runs": [
+    {
+     "id": "run-1",
+     "time_utc": "2026-12-02T09:00:00+00:00",
+     "status": "success",
+     "full_refresh": false,
+     "materialization": "table",
+     "execution_time": 10.0
+    },
+    {
+     "id": "run-3",
+     "time_utc": "2026-12-04T09:00:00+00:00",
+     "status": "success",
+     "full_refresh": false,
+     "materialization": "table",
+     "execution_time": 30.5
+    },
+    {
+     "id": "run-2",
+     "time_utc": "2026-12-03T09:00:00+00:00",
+     "status": "error",
+     "full_refresh": true,
+     "materialization": "table",
+     "execution_time": 99.0
+    },
+    {
+     "id": "run-4",
+     "time_utc": "2026-12-01T09:00:00+00:00",
+     "status": "success",
+     "full_refresh": false,
+     "materialization": "table",
+     "execution_time": 12.0
+    },
+    {
+     "id": "run-5",
+     "time_utc": "2026-12-01T08:00:00+00:00",
+     "status": "success",
+     "full_refresh": false,
+     "materialization": "table",
+     "execution_time": 14.0
+    },
+    {
+     "id": "run-6",
+     "time_utc": "2026-12-01T07:00:00+00:00",
+     "status": "skipped",
+     "full_refresh": false,
+     "materialization": "table",
+     "execution_time": 0.0
+    }
+   ]
+  },
+  {
+   "unique_id": "model.shop.daily",
+   "schema": "Shop",
+   "name": "daily",
+   "status": "fail",
+   "last_exec_time": 4.0,
+   "median_exec_time": 0.0,
+   "compiled_code": null,
+   "last_generated_at": "2026-12-02T09:00:00+00:00",
+   "exec_time_change_rate": 0.0,
+   "totals": {
+    "errors": 2,
+    "success": 0
+   },
+   "runs": [
+    {
+     "id": "run-1",
+     "time_utc": "2026-12-02T09:00:00+00:00",
+     "status": "error",
+     "full_refresh": null,
+     "materialization": null,
+     "execution_time": 3.5
+    },
+    {
+     "id": "run-2",
+     "time_utc": "2026-12-02T09:00:00+00:00",
+     "status": "fail",
+     "full_refresh": false,
+     "materialization": "table",
+     "execution_time": 4.0
+    }
+   ]
+  },
+  {
+   "unique_id": "model.shop.helper",
+   "schema": "Shop",
+   "name": "helper",
+   "status": "success",
+   "last_exec_time": 0.0,
+   "median_exec_time": 0.0,
+   "compiled_code": null,
+   "last_generated_at": "2026-12-02T09:00:00+00:00",
+   "exec_time_change_rate": 0.0,
+   "totals": {
+    "errors": 0,
+    "success": 1
+   },
+   "runs": [
+    {
+     "id": "run-1",
+     "time_utc": "2026-12-02T09:00:00+00:00",
+     "status": "success",
+     "full_refresh": false,
+     "materialization": "table",
+     "execution_time": 0.0
+    }
+   ]
+  }
+ ],
+ "model_runs_totals": {
+  "model.shop.orders": {
+   "errors": 1,
+   "warnings": 0,
+   "passed": 4,
+   "failures": 0
+  },
+  "model.shop.daily": {
+   "errors": 2,
+   "warnings": 0,
+   "passed": 0,
+   "failures": 0
+  },
+  "model.shop.helper": {
+   "errors": 0,
+   "warnings": 0,
+   "passed": 1,
+   "failures": 0
+  }
+ },
+ "lineage": {
+  "nodes": [
+   {
+    "id": "seed.shop.countries",
+    "type": "seed",
+    "sub_type": null
+   },
+   {
+    "id": "source.shop.raw_orders",
+    "type": "source",
+    "sub_type": null
+   },
+   {
+    "id": "model.shop.orders",
+    "type": "model",
+    "sub_type": "table"
+   },
+   {
+    "id": "model.shop.daily",
+    "type": "model",
+    "sub_type": "view"
+   },
+   {
+    "id": "snapshot.shop.orders_history",
+    "type": "snapshot",
+    "sub_type": null
+   },
+   {
+    "id": "exposure.shop.weekly",
+    "type": "exposure",
+    "sub_type": null
+   }
+  ],
+  "edges": [
+   [
+    "exposure.shop.weekly",
+    "model.shop.orders"
+   ],
+   [
+    "model.shop.daily",
+    "model.other.unknown"
+   ],
+   [
+    "model.shop.daily",
+    "model.shop.orders"
+   ],
+   [
+    "model.shop.orders",
+    "seed.shop.countries"
+   ],
+   [
+    "model.shop.orders",
+    "source.shop.raw_orders"
+   ],
+   [
+    "snapshot.shop.orders_history",
+    "model.shop.orders"
+   ]
+  ]
+ }
+}

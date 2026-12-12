@@ -1,0 +1,1800 @@
+{
+ "tests": {
+  "test.shop.not_null": {
+   "unique_id": "test.shop.not_null",
+   "model_unique_id": "model.shop.orders",
+   "table_unique_id": "",
+   "database_name": "Warehouse",
+   "schema_name": "Shop",
+   "table_name": null,
+   "column_name": "id",
+   "name": "not_null",
+   "display_name": "Not Null",
+   "original_path": "models/schema.yml",
+   "type": "generic",
+   "test_type": "dbt_test",
+   "test_sub_type": "generic",
+   "test_params": {
+    "column_name": "id",
+    "values": [
+     1,
+     2
+    ]
+   },
+   "description": "from meta",
+   "configuration": {
+    "test_name": "not_null",
+    "test_params": {
+     "column_name": "id",
+     "values": [
+      1,
+      2
+     ]
+    }
+   },
+   "tags": [
+    "a",
+    "b",
+    "c"
+   ],
+   "normalized_full_path": "shop/models/schema.yml",
+   "created_at": "2026-12-01T18:16:40",
+   "latest_run_time": "2026-12-09T01:30:00.500000+02:00",
+   "latest_run_time_utc": "2026-12-08T23:30:00.500000+00:00",
+   "latest_run_status": "fail"
+  },
+  "test.shop.unique": {
+   "unique_id": "test.shop.unique",
+   "model_unique_id": "model.shop.orders",
+   "table_unique_id": "",
+   "database_name": "Warehouse",
+   "schema_name": "Shop",
+   "table_name": null,
+   "column_name": "id",
+   "name": "unique",
+   "display_name": "Unique",
+   "original_path": "",
+   "type": "generic",
+   "test_type": "dbt_test",
+   "test_sub_type": "generic",
+   "test_params": {},
+   "description": null,
+   "configuration": {
+    "test_name": "unique",
+    "test_params": {}
+   },
+   "tags": [
+    "finance"
+   ],
+   "normalized_full_path": null,
+   "created_at": null,
+   "latest_run_time": null,
+   "latest_run_time_utc": null,
+   "latest_run_status": null
+  },
+  "test.shop.volume_anomalies": {
+   "unique_id": "test.shop.volume_anomalies",
+   "model_unique_id": "model.shop.orders",
+   "table_unique_id": "warehouse.shop.orders",
+   "database_name": "Warehouse",
+   "schema_name": "Shop",
+   "table_name": "Orders",
+   "column_name": "id",
+   "name": "volume_anomalies",
+   "display_name": "Volume Anomalies",
+   "original_path": "models/schema.yml",
+   "type": "generic",
+   "test_type": "anomaly_detection",
+   "test_sub_type": "row_count",
+   "test_params": {
+    "time_bucket": {
+     "count": 1,
+     "period": "week"
+    }
+   },
+   "description": null,
+   "configuration": {
+    "test_name": "volume_anomalies",
+    "timestamp_column": null,
+    "testing_timeframe": "1 week",
+    "anomaly_threshold": null
+   },
+   "tags": [],
+   "normalized_full_path": "shop/models/schema.yml",
+   "created_at": "2026-12-01T18:16:40",
+   "latest_run_time": "2026-12-09T01:30:00.500000+02:00",
+   "latest_run_time_utc": "2026-12-08T23:30:00.500000+00:00",
+   "latest_run_status": "fail"
+  },
+  "test.shop.untyped": {
+   "unique_id": "test.shop.untyped",
+   "model_unique_id": "model.shop.orders",
+   "table_unique_id": "",
+   "database_name": "Warehouse",
+   "schema_name": "Shop",
+   "table_name": null,
+   "column_name": "id",
+   "name": "untyped",
+   "display_name": "Untyped",
+   "original_path": "models/schema.yml",
+   "type": "generic",
+   "test_type": null,
+   "test_sub_type": null,
+   "test_params": {},
+   "description": null,
+   "configuration": {},
+   "tags": [],
+   "normalized_full_path": "shop/models/schema.yml",
+   "created_at": "2026-12-01T18:16:40",
+   "latest_run_time": "2026-12-09T01:30:00.500000+02:00",
+   "latest_run_time_utc": "2026-12-08T23:30:00.500000+00:00",
+   "latest_run_status": "fail"
+  },
+  "test.shop.twice": {
+   "unique_id": "test.shop.twice",
+   "model_unique_id": "model.shop.orders",
+   "table_unique_id": "",
+   "database_name": "Warehouse",
+   "schema_name": "Shop",
+   "table_name": null,
+   "column_name": "second",
+   "name": "twice",
+   "display_name": "Twice",
+   "original_path": "models/schema.yml",
+   "type": "generic",
+   "test_type": "dbt_test",
+   "test_sub_type": "generic",
+   "test_params": {},
+   "description": null,
+   "configuration": {
+    "test_name": "twice",
+    "test_params": {}
+   },
+   "tags": [],
+   "normalized_full_path": "shop/models/schema.yml",
+   "created_at": "2026-12-01T18:16:40",
+   "latest_run_time": "2026-12-09T01:30:00.500000+02:00",
+   "latest_run_time_utc": "2026-12-08T23:30:00.500000+00:00",
+   "latest_run_status": "fail"
+  }
+ },
+ "test_results": {
+  "model.shop.orders": [
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.not_null",
+     "gannet_unique_id": "test.shop.not_null.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "not_null",
+     "test_display_name": "Not Null",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-09T01:30:00+02:00",
+     "latest_run_time_utc": "2026-12-08T23:30:00+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "dbt_test",
+     "test_sub_type": "generic",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": null,
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "not_null",
+      "test_params": {}
+     },
+     "test_tags": [],
+     "normalized_full_path": "shop/models\\schema.yml"
+    },
+    "test_results": {
+     "display_name": "not_null",
+     "results_sample": null,
+     "error_message": null,
+     "failed_rows_count": -1
+    }
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.unique",
+     "gannet_unique_id": "test.shop.unique.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "unique",
+     "test_display_name": "Unique",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "fail",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "dbt_test",
+     "test_sub_type": "generic",
+     "test_query": "select 1",
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": "Got 1 result, configured to fail if != 0",
+      "result_query": "select 1"
+     },
+     "configuration": {
+      "test_name": "unique",
+      "test_params": {}
+     },
+     "test_tags": [],
+     "normalized_full_path": "shop/models\\schema.yml"
+    },
+    "test_results": {
+     "display_name": "unique",
+     "results_sample": [
+      {
+       "id": 1,
+       "big": 9007199254740993,
+       "note": "a \"NaN\" in text"
+      }
+     ],
+     "error_message": "Got 1 result, configured to fail if != 0",
+     "failed_rows_count": 1
+    }
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.volume_anomalies",
+     "gannet_unique_id": "test.shop.volume_anomalies.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": null,
+     "test_name": "volume_anomalies",
+     "test_display_name": "Volume Anomalies",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "warn",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "anomaly_detection",
+     "test_sub_type": "row_count",
+     "test_query": null,
+     "test_params": {
+      "timestamp_column": "updated_at",
+      "sensitivity": 0,
+      "anomaly_sensitivity": 3,
+      "time_bucket": {
+       "count": 2,
+       "period": "hour"
+      }
+     },
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": "The last row_count value is 5.",
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "volume_anomalies",
+      "timestamp_column": "updated_at",
+      "testing_timeframe": "2 hours",
+      "anomaly_threshold": 3
+     },
+     "test_tags": [],
+     "normalized_full_path": "models\\schema.yml"
+    },
+    "test_results": {
+     "display_name": "Row Count",
+     "metrics": [
+      {
+       "end_time": "2026-12-01 00:00:00",
+       "value": "Infinity",
+       "score": 1
+      },
+      {
+       "end_time": "2026-12-02 00:00:00",
+       "value": 2.0,
+       "score": 1e+22
+      },
+      {
+       "end_time": "2026-12-03 00:00:00",
+       "value": "NaN",
+       "score": "-Infinity"
+      }
+     ],
+     "result_description": "The last row_count value is 5."
+    }
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.dimension_anomalies",
+     "gannet_unique_id": "test.shop.dimension_anomalies.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": null,
+     "test_name": "dimension_anomalies",
+     "test_display_name": "Dimension Anomalies",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "anomaly_detection",
+     "test_sub_type": "dimension",
+     "test_query": null,
+     "test_params": {
+      "sensitivity": 2.5,
+      "time_bucket": null
+     },
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": "The last row_count value is 5.",
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "dimension_anomalies",
+      "timestamp_column": null,
+      "testing_timeframe": "1 day",
+      "anomaly_threshold": 2.5
+     },
+     "test_tags": [],
+     "normalized_full_path": "models\\schema.yml"
+    },
+    "test_results": {
+     "display_name": "Dimension",
+     "metrics": [
+      {
+       "end_time": "2026-12-03 00:00:00",
+       "value": "NaN",
+       "score": "-Infinity"
+      },
+      {
+       "end_time": "2026-12-01 00:00:00",
+       "value": "Infinity",
+       "score": 1
+      },
+      {
+       "end_time": "2026-12-02 00:00:00",
+       "value": 2.0,
+       "score": 1e+22
+      }
+     ],
+     "result_description": "The last row_count value is 5."
+    }
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.column_anomalies",
+     "gannet_unique_id": "test.shop.column_anomalies.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": null,
+     "test_name": "column_anomalies",
+     "test_display_name": "Column Anomalies",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "fail",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "anomaly_detection",
+     "test_sub_type": "null_count",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": "The last row_count value is 5.",
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "column_anomalies",
+      "timestamp_column": null,
+      "testing_timeframe": "1 day",
+      "anomaly_threshold": null
+     },
+     "test_tags": [],
+     "normalized_full_path": "models\\schema.yml"
+    },
+    "test_results": {
+     "display_name": "Null Count",
+     "metrics": {
+      "b": 1,
+      "a": [
+       1,
+       2
+      ]
+     },
+     "result_description": "The last row_count value is 5."
+    }
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.schema_changes",
+     "gannet_unique_id": "test.shop.schema_changes.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": null,
+     "test_name": "schema_changes_from_baseline",
+     "test_display_name": "Schema Changes From Baseline",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "fail",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "schema_change",
+     "test_sub_type": "type_changed",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": "The column \"id\" changed.",
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "schema_changes_from_baseline",
+      "timestamp_column": null,
+      "testing_timeframe": "1 day",
+      "anomaly_threshold": null
+     },
+     "test_tags": [],
+     "normalized_full_path": "shop/models\\schema.yml"
+    },
+    "test_results": {
+     "display_name": "type changed",
+     "metrics": null,
+     "result_description": "The column \"id\" changed."
+    }
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.no_refunds",
+     "gannet_unique_id": "test.shop.no_refunds.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "no_refunds",
+     "test_display_name": "No Refunds",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "dbt_test",
+     "test_sub_type": "singular",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": "Got 7 results",
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "no_refunds",
+      "test_params": {}
+     },
+     "test_tags": [],
+     "normalized_full_path": "shop/models\\schema.yml"
+    },
+    "test_results": {
+     "display_name": "no_refunds",
+     "results_sample": null,
+     "error_message": "Got 7 results",
+     "failed_rows_count": -1
+    }
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.stand_in",
+     "gannet_unique_id": "test.shop.stand_in.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "stand_in",
+     "test_display_name": "Stand In",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "dbt_test",
+     "test_sub_type": "generic",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": null,
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "stand_in",
+      "test_params": {}
+     },
+     "test_tags": [],
+     "normalized_full_path": "shop/models\\schema.yml"
+    },
+    "test_results": {
+     "display_name": "stand_in",
+     "results_sample": null,
+     "error_message": null,
+     "failed_rows_count": -1
+    }
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.it's_dbt.utils_test2x",
+     "gannet_unique_id": "test.shop.it's_dbt.utils_test2x.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "it's_dbt.utils_test2x",
+     "test_display_name": "It'S Dbt.Utils Test2X",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "dbt_test",
+     "test_sub_type": "generic",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": "2026-12-01T00:00:00",
+     "description": "5",
+     "result": {
+      "result_description": null,
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "it's_dbt.utils_test2x",
+      "test_params": {}
+     },
+     "test_tags": [
+      "a",
+      "b",
+      "1",
+      "2.5",
+      "True"
+     ],
+     "normalized_full_path": "shop/models\\schema.yml"
+    },
+    "test_results": {
+     "display_name": "it's_dbt.utils_test2x",
+     "results_sample": null,
+     "error_message": null,
+     "failed_rows_count": -1
+    }
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.plain_tag",
+     "gannet_unique_id": "test.shop.plain_tag.id.generic",
+     "database_name": "",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "plain_tag",
+     "test_display_name": "Plain Tag",
+     "original_path": "",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "shop.orders",
+     "test_type": "dbt_test",
+     "test_sub_type": "generic",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": "from meta",
+     "result": {
+      "result_description": null,
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "plain_tag",
+      "test_params": {}
+     },
+     "test_tags": [
+      "finance"
+     ],
+     "normalized_full_path": null
+    },
+    "test_results": {
+     "display_name": "plain_tag",
+     "results_sample": null,
+     "error_message": null,
+     "failed_rows_count": -1
+    }
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.described",
+     "gannet_unique_id": "test.shop.described.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "described",
+     "test_display_name": "Described",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "dbt_test",
+     "test_sub_type": "generic",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": "from the test",
+     "result": {
+      "result_description": null,
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "described",
+      "test_params": {}
+     },
+     "test_tags": [
+      "x"
+     ],
+     "normalized_full_path": "models\\schema.yml"
+    },
+    "test_results": {
+     "display_name": "described",
+     "results_sample": null,
+     "error_message": null,
+     "failed_rows_count": -1
+    }
+   }
+  ],
+  "test.shop.totals_match": [
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.totals_match",
+     "gannet_unique_id": "test.shop.totals_match.id.generic",
+     "database_name": null,
+     "schema_name": "Shop",
+     "table_name": null,
+     "column_name": null,
+     "test_name": "totals_match",
+     "test_display_name": "Totals Match",
+     "original_path": "tests/totals_match.sql",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "fail",
+     "model_unique_id": null,
+     "table_unique_id": "",
+     "test_type": "dbt_test",
+     "test_sub_type": "singular",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": "Got 2 results",
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "totals_match",
+      "test_params": {}
+     },
+     "test_tags": [],
+     "normalized_full_path": "shop/tests/totals_match.sql"
+    },
+    "test_results": {
+     "display_name": "totals_match",
+     "results_sample": null,
+     "error_message": "Got 2 results",
+     "failed_rows_count": 2
+    }
+   }
+  ],
+  "test.shop.no_refunds": [
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.no_refunds",
+     "gannet_unique_id": "test.shop.no_refunds.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "no_refunds",
+     "test_display_name": "No Refunds",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "dbt_test",
+     "test_sub_type": "singular",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": "Got 7 results",
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "no_refunds",
+      "test_params": {}
+     },
+     "test_tags": [],
+     "normalized_full_path": "shop/models\\schema.yml"
+    },
+    "test_results": {
+     "display_name": "no_refunds",
+     "results_sample": null,
+     "error_message": "Got 7 results",
+     "failed_rows_count": -1
+    }
+   }
+  ],
+  "model.shop.no_ids": [
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.no_ids",
+     "gannet_unique_id": "test.shop.no_ids.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "no_ids",
+     "test_display_name": "No Ids",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.no_ids",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "dbt_test",
+     "test_sub_type": "generic",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": null,
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "no_ids",
+      "test_params": {}
+     },
+     "test_tags": [],
+     "normalized_full_path": "shop/models\\schema.yml"
+    },
+    "test_results": {
+     "display_name": "no_ids",
+     "results_sample": null,
+     "error_message": null,
+     "failed_rows_count": -1
+    }
+   }
+  ]
+ },
+ "test_results_totals": {
+  "model.shop.orders": {
+   "errors": 0,
+   "warnings": 1,
+   "passed": 7,
+   "failures": 3
+  },
+  "test.shop.totals_match": {
+   "errors": 0,
+   "warnings": 0,
+   "passed": 0,
+   "failures": 1
+  },
+  "test.shop.no_refunds": {
+   "errors": 0,
+   "warnings": 0,
+   "passed": 1,
+   "failures": 0
+  },
+  "model.shop.no_ids": {
+   "errors": 0,
+   "warnings": 0,
+   "passed": 1,
+   "failures": 0
+  }
+ },
+ "test_runs": {
+  "model.shop.orders": [
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.not_null",
+     "gannet_unique_id": "test.shop.not_null.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "not_null",
+     "test_display_name": "Not Null",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-09T01:30:00+02:00",
+     "latest_run_time_utc": "2026-12-08T23:30:00+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "dbt_test",
+     "test_sub_type": "generic",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": null,
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "not_null",
+      "test_params": {}
+     },
+     "test_tags": [],
+     "normalized_full_path": "shop/models\\schema.yml"
+    },
+    "test_runs": {
+     "fail_rate": 0.12,
+     "totals": {
+      "errors": 0,
+      "warnings": 0,
+      "passed": 7,
+      "failures": 1
+     },
+     "invocations": [
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-08T23:30:00+00:00",
+       "id": "run-1",
+       "status": "pass",
+       "execution_time": 1.0
+      },
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-07T18:10:33+00:00",
+       "id": "run-2",
+       "status": "pass",
+       "execution_time": 2.5
+      },
+      {
+       "affected_rows": 12,
+       "time_utc": "2026-12-06T18:10:33+00:00",
+       "id": "run-3",
+       "status": "fail",
+       "execution_time": 3.0
+      },
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-05T18:10:33+00:00",
+       "id": "run-4",
+       "status": "pass",
+       "execution_time": 10.0
+      },
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-04T18:10:33+00:00",
+       "id": "run-5",
+       "status": "pass",
+       "execution_time": 0.30000000000000004
+      },
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-03T18:10:00+00:00",
+       "id": "run-6",
+       "status": "pass",
+       "execution_time": 1e-07
+      },
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-02T18:10:33+00:00",
+       "id": "run-7",
+       "status": "pass",
+       "execution_time": 1234567.8901234567
+      },
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-01T18:10:33+00:00",
+       "id": "run-8",
+       "status": "pass",
+       "execution_time": 4.0
+      }
+     ],
+     "description": "There were 1 failures, no errors and no warnings on the last 8 test runs."
+    },
+    "median_exec_time": 2.75,
+    "last_exec_time": 1.0
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.unique",
+     "gannet_unique_id": "test.shop.unique.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "unique",
+     "test_display_name": "Unique",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "fail",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "dbt_test",
+     "test_sub_type": "generic",
+     "test_query": "select 1",
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": "Got 1 result, configured to fail if != 0",
+      "result_query": "select 1"
+     },
+     "configuration": {
+      "test_name": "unique",
+      "test_params": {}
+     },
+     "test_tags": [],
+     "normalized_full_path": "shop/models\\schema.yml"
+    },
+    "test_runs": {
+     "fail_rate": 0.38,
+     "totals": {
+      "errors": 1,
+      "warnings": 2,
+      "passed": 2,
+      "failures": 2
+     },
+     "invocations": [
+      {
+       "affected_rows": 1,
+       "time_utc": "2026-12-08T18:10:33+00:00",
+       "id": "run-1",
+       "status": "fail",
+       "execution_time": 1.0
+      },
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-07T18:10:33+00:00",
+       "id": "run-2",
+       "status": "error",
+       "execution_time": 100.0
+      },
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-06T18:10:33+00:00",
+       "id": "run-3",
+       "status": "warn",
+       "execution_time": 3.0
+      },
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-05T18:10:33+00:00",
+       "id": "run-4",
+       "status": "fail",
+       "execution_time": null
+      },
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-04T18:10:33+00:00",
+       "id": "run-5",
+       "status": "warn",
+       "execution_time": 5.0
+      },
+      {
+       "affected_rows": 7,
+       "time_utc": "2026-12-03T18:10:33+00:00",
+       "id": "run-6",
+       "status": "pass",
+       "execution_time": 6.0
+      },
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-02T18:10:33+00:00",
+       "id": "run-7",
+       "status": "skipped",
+       "execution_time": 7.0
+      },
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-01T18:10:33+00:00",
+       "id": "run-8",
+       "status": "pass",
+       "execution_time": 8.0
+      }
+     ],
+     "description": "There were 2 failures, 1 errors and 2 warnings on the last 7 test runs."
+    },
+    "median_exec_time": 5.5,
+    "last_exec_time": 1.0
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.volume_anomalies",
+     "gannet_unique_id": "test.shop.volume_anomalies.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": null,
+     "test_name": "volume_anomalies",
+     "test_display_name": "Volume Anomalies",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "warn",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "anomaly_detection",
+     "test_sub_type": "row_count",
+     "test_query": null,
+     "test_params": {
+      "timestamp_column": "updated_at",
+      "sensitivity": 0,
+      "anomaly_sensitivity": 3,
+      "time_bucket": {
+       "count": 2,
+       "period": "hour"
+      }
+     },
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": "The last row_count value is 5.",
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "volume_anomalies",
+      "timestamp_column": "updated_at",
+      "testing_timeframe": "2 hours",
+      "anomaly_threshold": 3
+     },
+     "test_tags": [],
+     "normalized_full_path": "models\\schema.yml"
+    },
+    "test_runs": {
+     "fail_rate": 0.0,
+     "totals": {
+      "errors": 0,
+      "warnings": 1,
+      "passed": 0,
+      "failures": 0
+     },
+     "invocations": [
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-08T18:10:33+00:00",
+       "id": "run-1",
+       "status": "warn",
+       "execution_time": 1.5
+      }
+     ],
+     "description": "There were no failures, no errors and 1 warnings on the last 1 test runs."
+    },
+    "median_exec_time": 1.5,
+    "last_exec_time": 1.5
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.dimension_anomalies",
+     "gannet_unique_id": "test.shop.dimension_anomalies.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": null,
+     "test_name": "dimension_anomalies",
+     "test_display_name": "Dimension Anomalies",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "anomaly_detection",
+     "test_sub_type": "dimension",
+     "test_query": null,
+     "test_params": {
+      "sensitivity": 2.5,
+      "time_bucket": null
+     },
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": "The last row_count value is 5.",
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "dimension_anomalies",
+      "timestamp_column": null,
+      "testing_timeframe": "1 day",
+      "anomaly_threshold": 2.5
+     },
+     "test_tags": [],
+     "normalized_full_path": "models\\schema.yml"
+    },
+    "test_runs": {
+     "fail_rate": 0.0,
+     "totals": {
+      "errors": 0,
+      "warnings": 0,
+      "passed": 1,
+      "failures": 0
+     },
+     "invocations": [
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-08T18:10:33+00:00",
+       "id": "run-1",
+       "status": "pass",
+       "execution_time": 1.5
+      }
+     ],
+     "description": "There were no failures, no errors and no warnings on the last 1 test runs."
+    },
+    "median_exec_time": 1.5,
+    "last_exec_time": 1.5
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.column_anomalies",
+     "gannet_unique_id": "test.shop.column_anomalies.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": null,
+     "test_name": "column_anomalies",
+     "test_display_name": "Column Anomalies",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "fail",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "anomaly_detection",
+     "test_sub_type": "null_count",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": "The last row_count value is 5.",
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "column_anomalies",
+      "timestamp_column": null,
+      "testing_timeframe": "1 day",
+      "anomaly_threshold": null
+     },
+     "test_tags": [],
+     "normalized_full_path": "models\\schema.yml"
+    },
+    "test_runs": {
+     "fail_rate": 1.0,
+     "totals": {
+      "errors": 0,
+      "warnings": 0,
+      "passed": 0,
+      "failures": 1
+     },
+     "invocations": [
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-08T18:10:33+00:00",
+       "id": "run-1",
+       "status": "fail",
+       "execution_time": 1.5
+      }
+     ],
+     "description": "There were 1 failures, no errors and no warnings on the last 1 test runs."
+    },
+    "median_exec_time": 1.5,
+    "last_exec_time": 1.5
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.schema_changes",
+     "gannet_unique_id": "test.shop.schema_changes.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": null,
+     "test_name": "schema_changes_from_baseline",
+     "test_display_name": "Schema Changes From Baseline",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "fail",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "schema_change",
+     "test_sub_type": "type_changed",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": "The column \"id\" changed.",
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "schema_changes_from_baseline",
+      "timestamp_column": null,
+      "testing_timeframe": "1 day",
+      "anomaly_threshold": null
+     },
+     "test_tags": [],
+     "normalized_full_path": "shop/models\\schema.yml"
+    },
+    "test_runs": {
+     "fail_rate": 1.0,
+     "totals": {
+      "errors": 0,
+      "warnings": 0,
+      "passed": 0,
+      "failures": 1
+     },
+     "invocations": [
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-08T18:10:33+00:00",
+       "id": "run-1",
+       "status": "fail",
+       "execution_time": 1.5
+      }
+     ],
+     "description": "There were 1 failures, no errors and no warnings on the last 1 test runs."
+    },
+    "median_exec_time": 1.5,
+    "last_exec_time": 1.5
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.no_refunds",
+     "gannet_unique_id": "test.shop.no_refunds.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "no_refunds",
+     "test_display_name": "No Refunds",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "dbt_test",
+     "test_sub_type": "singular",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": "Got 7 results",
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "no_refunds",
+      "test_params": {}
+     },
+     "test_tags": [],
+     "normalized_full_path": "shop/models\\schema.yml"
+    },
+    "test_runs": {
+     "fail_rate": 0.0,
+     "totals": {
+      "errors": 0,
+      "warnings": 0,
+      "passed": 1,
+      "failures": 0
+     },
+     "invocations": [
+      {
+       "affected_rows": 7,
+       "time_utc": "2026-12-08T18:10:33+00:00",
+       "id": "run-1",
+       "status": "pass",
+       "execution_time": 1.5
+      }
+     ],
+     "description": "There were no failures, no errors and no warnings on the last 1 test runs."
+    },
+    "median_exec_time": 1.5,
+    "last_exec_time": 1.5
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.stand_in",
+     "gannet_unique_id": "test.shop.stand_in.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "stand_in",
+     "test_display_name": "Stand In",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "dbt_test",
+     "test_sub_type": "generic",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": null,
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "stand_in",
+      "test_params": {}
+     },
+     "test_tags": [],
+     "normalized_full_path": "shop/models\\schema.yml"
+    },
+    "test_runs": {
+     "fail_rate": 0.0,
+     "totals": {
+      "errors": 0,
+      "warnings": 0,
+      "passed": 1,
+      "failures": 0
+     },
+     "invocations": [
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-08T18:10:33+00:00",
+       "id": "execution-7",
+       "status": "pass",
+       "execution_time": 1.5
+      }
+     ],
+     "description": "There were no failures, no errors and no warnings on the last 1 test runs."
+    },
+    "median_exec_time": 1.5,
+    "last_exec_time": 1.5
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.it's_dbt.utils_test2x",
+     "gannet_unique_id": "test.shop.it's_dbt.utils_test2x.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "it's_dbt.utils_test2x",
+     "test_display_name": "It'S Dbt.Utils Test2X",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "dbt_test",
+     "test_sub_type": "generic",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": "2026-12-01T00:00:00",
+     "description": "5",
+     "result": {
+      "result_description": null,
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "it's_dbt.utils_test2x",
+      "test_params": {}
+     },
+     "test_tags": [
+      "a",
+      "b",
+      "1",
+      "2.5",
+      "True"
+     ],
+     "normalized_full_path": "shop/models\\schema.yml"
+    },
+    "test_runs": {
+     "fail_rate": 0.0,
+     "totals": {
+      "errors": 0,
+      "warnings": 0,
+      "passed": 1,
+      "failures": 0
+     },
+     "invocations": [
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-08T18:10:33+00:00",
+       "id": "run-1",
+       "status": "pass",
+       "execution_time": 1.5
+      }
+     ],
+     "description": "There were no failures, no errors and no warnings on the last 1 test runs."
+    },
+    "median_exec_time": 1.5,
+    "last_exec_time": 1.5
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.plain_tag",
+     "gannet_unique_id": "test.shop.plain_tag.id.generic",
+     "database_name": "",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "plain_tag",
+     "test_display_name": "Plain Tag",
+     "original_path": "",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "shop.orders",
+     "test_type": "dbt_test",
+     "test_sub_type": "generic",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": "from meta",
+     "result": {
+      "result_description": null,
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "plain_tag",
+      "test_params": {}
+     },
+     "test_tags": [
+      "finance"
+     ],
+     "normalized_full_path": null
+    },
+    "test_runs": {
+     "fail_rate": 0.0,
+     "totals": {
+      "errors": 0,
+      "warnings": 0,
+      "passed": 1,
+      "failures": 0
+     },
+     "invocations": [
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-08T18:10:33+00:00",
+       "id": "run-1",
+       "status": "pass",
+       "execution_time": 1.5
+      }
+     ],
+     "description": "There were no failures, no errors and no warnings on the last 1 test runs."
+    },
+    "median_exec_time": 1.5,
+    "last_exec_time": 1.5
+   },
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.described",
+     "gannet_unique_id": "test.shop.described.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "described",
+     "test_display_name": "Described",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "dbt_test",
+     "test_sub_type": "generic",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": "from the test",
+     "result": {
+      "result_description": null,
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "described",
+      "test_params": {}
+     },
+     "test_tags": [
+      "x"
+     ],
+     "normalized_full_path": "models\\schema.yml"
+    },
+    "test_runs": {
+     "fail_rate": 0.0,
+     "totals": {
+      "errors": 0,
+      "warnings": 0,
+      "passed": 1,
+      "failures": 0
+     },
+     "invocations": [
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-08T18:10:33+00:00",
+       "id": "run-1",
+       "status": "pass",
+       "execution_time": 1.5
+      }
+     ],
+     "description": "There were no failures, no errors and no warnings on the last 1 test runs."
+    },
+    "median_exec_time": 1.5,
+    "last_exec_time": 1.5
+   }
+  ],
+  "model.shop.unknown": [
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.mystery",
+     "gannet_unique_id": "test.shop.mystery.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "mystery",
+     "test_display_name": "Mystery",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.unknown",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "something_new",
+     "test_sub_type": "generic",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": null,
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "mystery",
+      "timestamp_column": null,
+      "testing_timeframe": "1 day",
+      "anomaly_threshold": null
+     },
+     "test_tags": [],
+     "normalized_full_path": "shop/models\\schema.yml"
+    },
+    "test_runs": {
+     "fail_rate": 0.0,
+     "totals": {
+      "errors": 0,
+      "warnings": 0,
+      "passed": 1,
+      "failures": 0
+     },
+     "invocations": [
+      {
+       "affected_rows": null,
+       "time_utc": "2026-12-08T18:10:33+00:00",
+       "id": "run-1",
+       "status": "pass",
+       "execution_time": 1.5
+      }
+     ],
+     "description": "There were no failures, no errors and no warnings on the last 1 test runs."
+    },
+    "median_exec_time": 1.5,
+    "last_exec_time": 1.5
+   }
+  ],
+  "test.shop.totals_match": [
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.totals_match",
+     "gannet_unique_id": "test.shop.totals_match.id.generic",
+     "database_name": null,
+     "schema_name": "Shop",
+     "table_name": null,
+     "column_name": null,
+     "test_name": "totals_match",
+     "test_display_name": "Totals Match",
+     "original_path": "tests/totals_match.sql",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "fail",
+     "model_unique_id": null,
+     "table_unique_id": "",
+     "test_type": "dbt_test",
+     "test_sub_type": "singular",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": "Got 2 results",
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "totals_match",
+      "test_params": {}
+     },
+     "test_tags": [],
+     "normalized_full_path": "shop/tests/totals_match.sql"
+    },
+    "test_runs": {
+     "fail_rate": 1.0,
+     "totals": {
+      "errors": 0,
+      "warnings": 0,
+      "passed": 0,
+      "failures": 1
+     },
+     "invocations": [
+      {
+       "affected_rows": 2,
+       "time_utc": "2026-12-08T18:10:33+00:00",
+       "id": "run-1",
+       "status": "fail",
+       "execution_time": 1.5
+      }
+     ],
+     "description": "There were 1 failures, no errors and no warnings on the last 1 test runs."
+    },
+    "median_exec_time": 1.5,
+    "last_exec_time": 1.5
+   }
+  ],
+  "test.shop.no_refunds": [
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.no_refunds",
+     "gannet_unique_id": "test.shop.no_refunds.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "no_refunds",
+     "test_display_name": "No Refunds",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.orders",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "dbt_test",
+     "test_sub_type": "singular",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": "Got 7 results",
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "no_refunds",
+      "test_params": {}
+     },
+     "test_tags": [],
+     "normalized_full_path": "shop/models\\schema.yml"
+    },
+    "test_runs": {
+     "fail_rate": 0.0,
+     "totals": {
+      "errors": 0,
+      "warnings": 0,
+      "passed": 1,
+      "failures": 0
+     },
+     "invocations": [
+      {
+       "affected_rows": 7,
+       "time_utc": "2026-12-08T18:10:33+00:00",
+       "id": "run-1",
+       "status": "pass",
+       "execution_time": 1.5
+      }
+     ],
+     "description": "There were no failures, no errors and no warnings on the last 1 test runs."
+    },
+    "median_exec_time": 1.5,
+    "last_exec_time": 1.5
+   }
+  ],
+  "model.shop.no_ids": [
+   {
+    "metadata": {
+     "test_unique_id": "test.shop.no_ids",
+     "gannet_unique_id": "test.shop.no_ids.id.generic",
+     "database_name": "Warehouse",
+     "schema_name": "Shop",
+     "table_name": "Orders",
+     "column_name": "id",
+     "test_name": "no_ids",
+     "test_display_name": "No Ids",
+     "original_path": "models\\schema.yml",
+     "latest_run_time": "2026-12-08T20:10:33+02:00",
+     "latest_run_time_utc": "2026-12-08T18:10:33+00:00",
+     "latest_run_status": "pass",
+     "model_unique_id": "model.shop.no_ids",
+     "table_unique_id": "warehouse.shop.orders",
+     "test_type": "dbt_test",
+     "test_sub_type": "generic",
+     "test_query": null,
+     "test_params": {},
+     "test_created_at": null,
+     "description": null,
+     "result": {
+      "result_description": null,
+      "result_query": null
+     },
+     "configuration": {
+      "test_name": "no_ids",
+      "test_params": {}
+     },
+     "test_tags": [],
+     "normalized_full_path": "shop/models\\schema.yml"
+    },
+    "test_runs": null,
+    "median_exec_time": 0.0,
+    "last_exec_time": 1.5
+   }
+  ]
+ },
+ "test_runs_totals": {
+  "model.shop.orders": {
+   "errors": 1,
+   "warnings": 3,
+   "passed": 15,
+   "failures": 5
+  },
+  "model.shop.unknown": {
+   "errors": 0,
+   "warnings": 0,
+   "passed": 1,
+   "failures": 0
+  },
+  "test.shop.totals_match": {
+   "errors": 0,
+   "warnings": 0,
+   "passed": 0,
+   "failures": 1
+  },
+  "test.shop.no_refunds": {
+   "errors": 0,
+   "warnings": 0,
+   "passed": 1,
+   "failures": 0
+  }
+ }
+}

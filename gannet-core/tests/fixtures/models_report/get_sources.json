@@ -1,0 +1,20 @@
+[
+ {
+  "name": "raw_orders",
+  "unique_id": "source.shop.raw_orders",
+  "database_name": "Warehouse",
+  "schema_name": "Shop",
+  "table_name": "Raw_Orders",
+  "owners": "[]",
+  "tags": "[]",
+  "package_name": "shop",
+  "description": "",
+  "full_path": "models\\sources.yml",
+  "source_name": "raw",
+  "meta": {
+   "owner": [
+    "@a"
+   ]
+  }
+ }
+]

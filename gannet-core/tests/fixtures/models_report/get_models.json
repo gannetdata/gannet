@@ -1,0 +1,58 @@
+[
+ {
+  "name": "orders",
+  "unique_id": "model.shop.orders",
+  "database_name": "Warehouse",
+  "schema_name": "Shop",
+  "table_name": "Orders",
+  "owners": "[\"@a\", \"@b\"]",
+  "tags": "finance",
+  "package_name": "shop",
+  "description": "",
+  "full_path": "models\\marts\\orders.sql",
+  "materialization": "incremental",
+  "patch_path": "shop://models\\schema.yml",
+  "meta": "{\"critical\": true, \"n\": 1.5}"
+ },
+ {
+  "name": "daily",
+  "unique_id": "model.shop.daily",
+  "database_name": "Warehouse",
+  "schema_name": "Shop",
+  "table_name": "Daily",
+  "owners": null,
+  "tags": null,
+  "package_name": "shop",
+  "description": null,
+  "full_path": "models\\marts\\daily.sql",
+  "materialization": "view",
+  "meta": null
+ },
+ {
+  "name": "helper",
+  "unique_id": "model.shop.helper",
+  "database_name": "",
+  "schema_name": "Shop",
+  "table_name": "Helper",
+  "owners": "[]",
+  "tags": "[]",
+  "package_name": "shop",
+  "description": "",
+  "full_path": "models\\marts\\helper.sql",
+  "materialization": "ephemeral"
+ },
+ {
+  "name": "helper_two",
+  "unique_id": "model.shop.helper_two",
+  "database_name": "Warehouse",
+  "schema_name": "Shop",
+  "table_name": "Helper_Two",
+  "owners": "[]",
+  "tags": "[]",
+  "package_name": "shop",
+  "description": "",
+  "full_path": "models\\marts\\helper_two.sql",
+  "materialization": "ephemeral",
+  "meta": "null"
+ }
+]

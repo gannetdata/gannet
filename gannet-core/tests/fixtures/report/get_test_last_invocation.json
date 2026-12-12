@@ -1,0 +1,11 @@
+[
+ {
+  "invocation_id": "run-2",
+  "detected_at": "2026-12-07 18:10:33",
+  "command": "build",
+  "selected": "[\"orders\"]",
+  "full_refresh": false,
+  "job_run_id": null,
+  "job_run_url": null
+ }
+]

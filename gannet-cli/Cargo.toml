@@ -1,0 +1,29 @@
+[package]
+name = "gannet-cli"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94.1"
+license = "Apache-2.0"
+
+[[bin]]
+name = "gannet"
+path = "src/main.rs"
+
+[dependencies]
+aws-config = { version = "1.13.4", default-features = false, features = ["default-https-client", "rt-tokio", "sso", "credentials-process"] }
+aws-lc-rs = "1"
+aws-sdk-s3 = { version = "1.163.0", default-features = false, features = ["default-https-client", "rt-tokio"] }
+base64 = "0.23"
+chrono = "0.4.45"
+chrono-tz = "0.10.4"
+gannet-core = { path = "../gannet-core" }
+google-cloud-auth = { version = "1.19.0", default-features = false, features = ["default-rustls-provider"] }
+http = "1"
+iana-time-zone = "0.1.65"
+percent-encoding = "2"
+serde_json = { version = "1.0.157", features = ["float_roundtrip", "preserve_order"] }
+tokio = { version = "1", features = ["rt"] }
+ureq = { version = "3.6.0", features = ["platform-verifier"] }
+
+[profile.release]
+strip = true

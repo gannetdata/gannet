@@ -1,0 +1,181 @@
+name: Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      systems:
+        description: Which systems to build
+        type: choice
+        options: [all, linux, windows, mac]
+        default: all
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+# Our own runs are not counted in the usage statistics.
+env:
+  GANNET_SEND_ANONYMOUS_USAGE_STATS: "False"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+    steps:
+      - id: pick
+        env:
+          SYSTEMS: ${{ inputs.systems || 'all' }}
+        run: |
+          matrix=$(jq -cn --arg systems "$SYSTEMS" '[
+            {name: "linux-x64",   family: "linux",   os: "ubuntu-22.04",     target: "x86_64-unknown-linux-gnu",  image: "quay.io/pypa/manylinux_2_28_x86_64"},
+            {name: "linux-arm64", family: "linux",   os: "ubuntu-22.04-arm", target: "aarch64-unknown-linux-gnu", image: "quay.io/pypa/manylinux_2_28_aarch64"},
+            {name: "windows-x64", family: "windows", os: "windows-latest",   target: "x86_64-pc-windows-msvc"},
+            {name: "mac-apple",   family: "mac",     os: "macos-latest",     target: "aarch64-apple-darwin"},
+            {name: "mac-intel",   family: "mac",     os: "macos-15-intel",   target: "x86_64-apple-darwin"}
+          ] | {include: map(select($systems == "all" or .family == $systems))}')
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build and test (${{ matrix.name }})
+    needs: plan
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      AWS_LC_SYS_PREBUILT_NASM: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Rust
+        shell: bash
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+          rustup target add ${{ matrix.target }}
+
+      - name: Build the program
+        shell: bash
+        env:
+          IMAGE: ${{ matrix.image }}
+        run: |
+          build="cargo build --release --locked --target ${{ matrix.target }} --manifest-path gannet-cli/Cargo.toml"
+          if [ -n "$IMAGE" ]; then
+            docker run --rm -v "$PWD:/work" -w /work "$IMAGE" bash -c \
+              "curl -sSfL https://sh.rustup.rs | sh -s -- -y --profile minimal && . \$HOME/.cargo/env && $build"
+          else
+            $build
+          fi
+
+      - name: Tests
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then export CARGO_TARGET_DIR="$PWD/target-test"; fi
+          cargo test --release --locked --target ${{ matrix.target }} --manifest-path gannet-core/Cargo.toml
+          cargo test --release --locked --target ${{ matrix.target }} --manifest-path gannet-cli/Cargo.toml
+
+      - name: Pack the program
+        shell: bash
+        run: |
+          mkdir -p out/gannet
+          cp LICENSE NOTICE THIRD-PARTY-NOTICES.txt out/gannet/
+          built=gannet-cli/target/${{ matrix.target }}/release
+          if [ "$RUNNER_OS" = Windows ]; then
+            cp "$built/gannet.exe" out/gannet/
+            (cd out && 7z a gannet-${{ matrix.name }}.zip gannet > /dev/null)
+          else
+            cp "$built/gannet" out/gannet/
+            chmod +x out/gannet/gannet
+            tar -czf out/gannet-${{ matrix.name }}.tar.gz -C out gannet
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gannet-${{ matrix.name }}
+          path: out/gannet-*
+          if-no-files-found: error
+          retention-days: 7
+
+  try:
+    name: Try the built files (${{ matrix.name }})
+    needs: [plan, build]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: gannet-${{ matrix.name }}
+          path: out
+
+      - name: The downloaded file works
+        shell: bash
+        run: |
+          mkdir download
+          cd download
+          if [ "$RUNNER_OS" = Windows ]; then 7z x ../out/*.zip > /dev/null; else tar -xzf ../out/*.tar.gz; fi
+          said=$(./gannet/gannet 2>&1 || true)
+          echo "$said" | head -8
+          echo "$said" | grep -q "gannet report"
+
+      - name: The Gannet dbt package
+        id: package
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          repository: gannetdata/dbt-gannet
+          path: dbt-gannet
+
+      - uses: actions/setup-python@v7
+        if: steps.package.outcome == 'success'
+        with:
+          python-version: "3.12"
+
+      - name: A real report from the demo project (DuckDB, dbt 1.x)
+        if: steps.package.outcome == 'success'
+        shell: bash
+        env:
+          GANNET_PACKAGE: ${{ github.workspace }}/dbt-gannet
+        run: |
+          python -m pip install --quiet dbt-core dbt-duckdb
+          rustup update stable --no-self-update
+          program=gannet
+          if [ "$RUNNER_OS" = Windows ]; then program=gannet.exe; fi
+          GANNET_BIN="${{ github.workspace }}/download/gannet/$program" \
+            cargo +stable run --locked --manifest-path demo/gannet_social/Cargo.toml -- --no-open --check
+
+      - name: No report was made
+        if: steps.package.outcome != 'success'
+        shell: bash
+        run: echo "::warning::dbt-gannet could not be fetched, so no report was made. Only the start of the program was tried."
+
+  # On a version tag (v0.1.0): put the built files on a release, once every system has built and passed.
+  release:
+    name: Publish the release
+    needs: [build, try]
+    if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: gannet-*
+          path: out
+          merge-multiple: true
+
+      - name: Make the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l out
+          gh release create "$GITHUB_REF_NAME" out/gannet-* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Gannet ${GITHUB_REF_NAME#v}" \
+            --generate-notes

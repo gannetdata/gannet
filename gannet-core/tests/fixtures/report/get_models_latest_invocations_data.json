@@ -1,0 +1,63 @@
+[
+ {
+  "invocation_id": "a",
+  "command": "run",
+  "selected": "[\"tag:daily\", \"orders\"]",
+  "full_refresh": true,
+  "job_url": null,
+  "job_name": "nightly",
+  "job_id": "1",
+  "job_run_id": null,
+  "job_run_url": null,
+  "orchestrator": null
+ },
+ {
+  "invocation_id": "b",
+  "command": "run",
+  "selected": "[]",
+  "full_refresh": false,
+  "job_url": null,
+  "job_name": "nightly",
+  "job_id": null,
+  "job_run_id": null,
+  "job_run_url": null,
+  "orchestrator": null,
+  "detected_at": "2026-12-02 01:00:00.25"
+ },
+ {
+  "invocation_id": "c",
+  "command": "run",
+  "selected": null,
+  "full_refresh": false,
+  "job_url": null,
+  "job_name": "",
+  "job_id": "42",
+  "job_run_id": null,
+  "job_run_url": null,
+  "orchestrator": null
+ },
+ {
+  "invocation_id": "d",
+  "command": "run",
+  "selected": "[]",
+  "full_refresh": false,
+  "job_url": null,
+  "job_name": null,
+  "job_id": null,
+  "job_run_id": null,
+  "job_run_url": null,
+  "orchestrator": null
+ },
+ {
+  "invocation_id": null,
+  "command": "run",
+  "selected": "not json",
+  "full_refresh": false,
+  "job_url": null,
+  "job_name": null,
+  "job_id": "42",
+  "job_run_id": null,
+  "job_run_url": null,
+  "orchestrator": null
+ }
+]

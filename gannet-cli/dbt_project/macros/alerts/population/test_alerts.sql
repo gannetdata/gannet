@@ -1,0 +1,177 @@
+{# Changed by Gannet Observability. Apache-2.0, see NOTICE. #}
+{% macro populate_test_alerts(days_back=1, disable_samples=false) %}
+    {% set test_result_rows_agate = not disable_samples and gannet_cli.get_result_rows_agate(days_back) %}
+
+    {% set test_alerts = [] %}
+    {% set raw_test_alerts_agate = run_query(gannet_cli.populate_test_alerts_query(days_back)) %}
+    {% set raw_test_alerts = gannet.agate_to_dicts(raw_test_alerts_agate) %}
+    
+    {% for raw_test_alert in raw_test_alerts %}
+        {% set test_type = raw_test_alert.alert_type %}
+        {% set status = raw_test_alert.status | lower %}
+
+        {% set test_rows_sample = none %}
+        {%- if not disable_samples and ((test_type == 'dbt_test' and status in ['fail', 'warn']) or (test_type != 'dbt_test' and status != 'error')) -%}
+            {% set test_rows_sample = gannet_cli.get_test_rows_sample(raw_test_alert.result_rows, test_result_rows_agate.get(raw_test_alert.alert_id)) %}
+        {%- endif -%}
+
+        {% set test_alert_data = {
+            'id': raw_test_alert.alert_id,
+            'alert_class_id': raw_test_alert.alert_class_id,
+            'model_unique_id': raw_test_alert.model_unique_id,
+            'test_unique_id': raw_test_alert.test_unique_id,
+            'detected_at': raw_test_alert.detected_at,
+            'database_name': raw_test_alert.database_name,
+            'schema_name': raw_test_alert.schema_name,
+            'table_name': raw_test_alert.table_name,
+            'column_name': raw_test_alert.column_name,
+            'test_type': test_type,
+            'test_sub_type': raw_test_alert.sub_type,
+            'test_description': raw_test_alert.test_description,
+            'test_results_description': raw_test_alert.alert_description,
+            'owners': raw_test_alert.owners,
+            'tags': raw_test_alert.tags,
+            'test_results_query': raw_test_alert.alert_results_query,
+            'test_rows_sample': test_rows_sample,
+            'other': raw_test_alert.other,
+            'test_name': raw_test_alert.test_name,
+            'test_short_name': raw_test_alert.test_short_name,
+            'test_params': raw_test_alert.test_params,
+            'severity': raw_test_alert.severity,
+            'test_meta': raw_test_alert.test_meta,
+            'model_meta': raw_test_alert.model_meta,
+            'status': status,
+            'gannet_unique_id': raw_test_alert.gannet_unique_id,
+            'job_id': raw_test_alert.job_id,
+            'job_name': raw_test_alert.job_name,
+            'job_run_id': raw_test_alert.job_run_id,
+            'job_url': raw_test_alert.job_url,
+            'job_run_url': raw_test_alert.job_run_url,
+            'orchestrator': raw_test_alert.orchestrator
+        } 
+        %}
+
+        {% set test_alert = gannet_cli.generate_alert_object(
+            raw_test_alert.alert_id,
+            raw_test_alert.alert_class_id,
+            'test',
+            raw_test_alert.detected_at,
+            raw_test_alert.created_at,
+            test_alert_data,
+        ) %}
+        {% do test_alerts.append(test_alert) %}
+    {% endfor %}
+    {% do return(test_alerts) %}
+{% endmacro %}
+
+
+{% macro populate_test_alerts_query(days_back=1) %}
+    with gannet_test_results as (
+        select * from {{ ref('gannet_test_results') }}
+    ),
+
+    models as (
+        select * from {{ ref('gannet', 'dbt_models') }}
+    ),
+
+    sources as (
+        select * from {{ ref('gannet', 'dbt_sources') }}
+    ),
+
+    tests as (
+        select * from {{ ref('gannet', 'dbt_tests') }}
+    ),
+
+    dbt_invocations as (
+        select * from {{ ref('gannet', 'dbt_invocations') }}
+    ),
+
+    dbt_run_results as (
+        select * from {{ ref('gannet', 'dbt_run_results') }}
+    ),
+
+    artifacts_meta as (
+        select unique_id, meta from models
+        union all
+        select unique_id, meta from sources
+    ),
+
+    failed_tests as (
+        select
+            id as alert_id,
+            data_issue_id,
+            test_execution_id,
+            test_unique_id,
+            model_unique_id,
+            detected_at,
+            database_name,
+            schema_name,
+            table_name,
+            column_name,
+            test_type,
+            test_sub_type as sub_type,
+            test_results_description,
+            owners,
+            tags,
+            test_results_query,
+            other,
+            test_name,
+            test_short_name,
+            test_params,
+            severity,
+            status,
+            result_rows
+        from gannet_test_results
+        where lower(gannet_test_results.status) not in ('pass', 'reused')
+        and {{ gannet.gn_cast_as_timestamp('detected_at') }} > {{ gannet.gn_timeadd('day', -1 * days_back, gannet.gn_current_timestamp()) }}
+    )
+
+    select distinct
+        failed_tests.alert_id,
+        {{ dbt.concat(["coalesce(failed_tests.test_unique_id, 'None')", "'.'", "coalesce(failed_tests.column_name, 'None')", "'.'", "coalesce(failed_tests.sub_type, 'None')"]) }} as alert_class_id,
+        case
+            when failed_tests.test_type = 'schema_change' then failed_tests.test_unique_id
+            when tests.short_name = 'dimension_anomalies' then failed_tests.test_unique_id
+            else {{ dbt.concat(["coalesce(failed_tests.test_unique_id, 'None')", "'.'", "coalesce(failed_tests.column_name, 'None')", "'.'", "coalesce(failed_tests.sub_type, 'None')"]) }}
+        end as gannet_unique_id,
+        failed_tests.data_issue_id,
+        failed_tests.test_execution_id,
+        failed_tests.test_unique_id,
+        failed_tests.model_unique_id,
+        failed_tests.database_name as database_name,
+        failed_tests.detected_at,
+        {{ gannet.gn_current_timestamp() }} as created_at,
+        failed_tests.schema_name as schema_name,
+        failed_tests.table_name,
+        failed_tests.column_name,
+        failed_tests.test_type as alert_type,
+        failed_tests.sub_type,
+        failed_tests.test_results_description as alert_description,
+        failed_tests.owners,
+        failed_tests.tags as tags,
+        failed_tests.test_results_query as alert_results_query,
+        failed_tests.other,
+        failed_tests.test_name,
+        failed_tests.test_short_name,
+        failed_tests.test_params as test_params,
+        failed_tests.severity as severity,
+        failed_tests.status as status,
+        failed_tests.result_rows as result_rows,
+        tests.meta as test_meta,
+        tests.description as test_description,
+        artifacts_meta.meta as model_meta,
+        invocations.job_id,
+        invocations.job_name,
+        invocations.job_run_id,
+        invocations.job_url,
+        invocations.job_run_url,
+        invocations.orchestrator
+    from failed_tests
+    left join tests on failed_tests.test_unique_id = tests.unique_id
+    left join artifacts_meta on failed_tests.model_unique_id = artifacts_meta.unique_id
+    left join dbt_run_results on failed_tests.test_execution_id = dbt_run_results.model_execution_id
+    left join dbt_invocations as invocations on dbt_run_results.invocation_id = invocations.invocation_id
+    where failed_tests.alert_id not in (
+        select alert_id from {{ this }}
+    )
+{% endmacro %}

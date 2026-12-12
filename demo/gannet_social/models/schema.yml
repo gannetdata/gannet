@@ -1,0 +1,115 @@
+version: 2
+
+models:
+  - name: users
+    description: One row per person who signed up.
+    config:
+      tags: ["core"]
+      meta:
+        owner: "accounts_team"
+    data_tests:
+      - gannet.schema_changes_from_baseline
+    columns:
+      - name: user_id
+        data_type: integer
+        data_tests: [unique, not_null]
+      - name: handle
+        data_type: varchar
+        data_tests: [unique, not_null]
+      - name: email
+        data_type: varchar
+        data_tests: [not_null]
+      - name: signed_up_at
+        data_type: timestamp
+      - name: country
+        data_type: varchar
+
+  - name: posts
+    description: One row per post.
+    config:
+      tags: ["core", "engagement"]
+      meta:
+        owner: "content_team"
+    data_tests:
+      - gannet.volume_anomalies:
+          arguments:
+            timestamp_column: created_at
+    columns:
+      - name: post_id
+        data_tests: [unique, not_null]
+      - name: user_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('users')
+                field: user_id
+      - name: body
+        description: The text of the post.
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+
+  - name: comments
+    description: One row per comment on a post.
+    config:
+      tags: ["engagement"]
+      meta:
+        owner: "content_team"
+    columns:
+      - name: comment_id
+        data_tests: [unique, not_null]
+      - name: post_id
+        data_tests:
+          - relationships:
+              description: Every comment belongs to a post that exists.
+              arguments:
+                to: ref('posts')
+                field: post_id
+
+  - name: likes
+    description: One row per like.
+    config:
+      tags: ["engagement"]
+      meta:
+        owner: "content_team"
+    data_tests:
+      - gannet.freshness_anomalies:
+          arguments:
+            timestamp_column: created_at
+    columns:
+      - name: like_id
+        data_tests: [unique, not_null]
+      - name: post_id
+        data_tests: [not_null]
+
+  - name: follows
+    description: Who follows whom.
+    config:
+      tags: ["core"]
+      meta:
+        owner: "accounts_team"
+    columns:
+      - name: follower_id
+        data_tests: [not_null]
+      - name: followed_id
+        data_tests: [not_null]
+
+  - name: daily_activity
+    description: Posts, comments and likes per day.
+    config:
+      tags: ["reporting"]
+      meta:
+        owner: "analytics_team"
+    columns:
+      - name: day
+        data_tests: [unique, not_null]
+
+exposures:
+  - name: weekly_engagement_dashboard
+    type: dashboard
+    owner:
+      name: analytics_team
+      email: analytics@example.com
+    depends_on:
+      - ref('daily_activity')

@@ -1,0 +1,24 @@
+name: gannet_social
+version: "1.0.0"
+config-version: 2
+profile: gannet_social
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+
+flags:
+  send_anonymous_usage_stats: false
+  require_generic_test_arguments_property: true
+  require_explicit_package_overrides_for_builtin_materializations: false
+
+models:
+  gannet:
+    +schema: gannet
+  gannet_social:
+    +materialized: table
+
+seeds:
+  gannet_social:
+    +column_types:
+      signed_up_at: timestamp
+      created_at: timestamp

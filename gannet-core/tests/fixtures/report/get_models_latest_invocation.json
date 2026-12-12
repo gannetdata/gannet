@@ -1,0 +1,10 @@
+[
+ {
+  "unique_id": "model.shop.orders",
+  "invocation_id": "a"
+ },
+ {
+  "unique_id": "model.shop.daily",
+  "invocation_id": null
+ }
+]

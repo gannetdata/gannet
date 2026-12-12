@@ -1,0 +1,6 @@
+/.local/
+/demo/gannet_social/target/
+/target-test/
+gannet_output.json
+gannet_report.html
+logs/

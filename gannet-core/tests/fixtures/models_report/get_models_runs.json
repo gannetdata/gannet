@@ -1,0 +1,110 @@
+[
+ {
+  "unique_id": "model.shop.orders",
+  "invocation_id": "run-1",
+  "name": "orders",
+  "schema": "Shop",
+  "status": "success",
+  "execution_time": 10,
+  "full_refresh": false,
+  "materialization": "table",
+  "compiled_code": null,
+  "generated_at": "2026-12-02 09:00:00"
+ },
+ {
+  "unique_id": "model.shop.daily",
+  "invocation_id": "run-1",
+  "name": "daily",
+  "schema": null,
+  "status": "error",
+  "execution_time": 3.5,
+  "full_refresh": null,
+  "materialization": null,
+  "compiled_code": null,
+  "generated_at": "2026-12-02 09:00:00"
+ },
+ {
+  "unique_id": "model.shop.orders",
+  "invocation_id": "run-3",
+  "name": "orders",
+  "schema": "Shop",
+  "status": "success",
+  "execution_time": 30.5,
+  "full_refresh": false,
+  "materialization": "table",
+  "compiled_code": "select 1",
+  "generated_at": "2026-12-04 09:00:00.250000"
+ },
+ {
+  "unique_id": "model.shop.orders",
+  "invocation_id": "run-2",
+  "name": "orders",
+  "schema": "Shop",
+  "status": "error",
+  "execution_time": 99,
+  "full_refresh": true,
+  "materialization": "table",
+  "compiled_code": null,
+  "generated_at": "2026-12-03T09:00:00Z"
+ },
+ {
+  "unique_id": "model.shop.orders",
+  "invocation_id": "run-4",
+  "name": "orders",
+  "schema": "Shop",
+  "status": "success",
+  "execution_time": 12,
+  "full_refresh": false,
+  "materialization": "table",
+  "compiled_code": null,
+  "generated_at": "2026-12-01 09:00:00"
+ },
+ {
+  "unique_id": "model.shop.orders",
+  "invocation_id": "run-5",
+  "name": "orders",
+  "schema": "Shop",
+  "status": "success",
+  "execution_time": 14,
+  "full_refresh": false,
+  "materialization": "table",
+  "compiled_code": null,
+  "generated_at": "2026-12-01 08:00:00"
+ },
+ {
+  "unique_id": "model.shop.orders",
+  "invocation_id": "run-6",
+  "name": "orders",
+  "schema": "Shop",
+  "status": "skipped",
+  "execution_time": 0,
+  "full_refresh": false,
+  "materialization": "table",
+  "compiled_code": null,
+  "generated_at": "2026-12-01 07:00:00"
+ },
+ {
+  "unique_id": "model.shop.daily",
+  "invocation_id": "run-2",
+  "name": "daily",
+  "schema": "Shop",
+  "status": "fail",
+  "execution_time": 4,
+  "full_refresh": false,
+  "materialization": "table",
+  "compiled_code": null,
+  "generated_at": "2026-12-02 09:00:00"
+ },
+ {
+  "unique_id": "model.shop.helper",
+  "invocation_id": "run-1",
+  "name": "helper",
+  "schema": "Shop",
+  "status": "success",
+  "execution_time": 0,
+  "full_refresh": false,
+  "materialization": "table",
+  "compiled_code": null,
+  "generated_at": "2026-12-02 09:00:00"
+ }
+]

@@ -1,0 +1,62 @@
+[
+ {
+  "unique_id": "seed.shop.countries",
+  "depends_on_nodes": null,
+  "materialization": null,
+  "type": "seed"
+ },
+ {
+  "unique_id": "source.shop.raw_orders",
+  "depends_on_nodes": "[]",
+  "materialization": null,
+  "type": "source"
+ },
+ {
+  "unique_id": "model.shop.helper_two",
+  "depends_on_nodes": "[\"source.shop.raw_orders\", \"seed.shop.countries\"]",
+  "materialization": "ephemeral",
+  "type": "model"
+ },
+ {
+  "unique_id": "model.shop.helper",
+  "depends_on_nodes": "[\"model.shop.helper_two\", \"\", null]",
+  "materialization": "ephemeral",
+  "type": "model"
+ },
+ {
+  "unique_id": "model.shop.orders",
+  "depends_on_nodes": "[\"model.shop.helper\", \"seed.shop.countries\"]",
+  "materialization": "incremental",
+  "type": "model"
+ },
+ {
+  "unique_id": "model.shop.daily",
+  "depends_on_nodes": "[\"model.shop.orders\", \"model.shop.orders\", \"model.other.unknown\"]",
+  "materialization": "view",
+  "type": "model"
+ },
+ {
+  "unique_id": "model.other.unlisted",
+  "depends_on_nodes": "[\"model.shop.orders\"]",
+  "materialization": "table",
+  "type": "model"
+ },
+ {
+  "unique_id": "snapshot.shop.orders_history",
+  "depends_on_nodes": "[\"model.shop.orders\"]",
+  "materialization": "snapshot",
+  "type": "snapshot"
+ },
+ {
+  "unique_id": "exposure.shop.weekly",
+  "depends_on_nodes": "[\"model.shop.orders\"]",
+  "materialization": null,
+  "type": "exposure"
+ },
+ {
+  "unique_id": "exposure.shop.on_nothing",
+  "depends_on_nodes": "[\"model.shop.gone\"]",
+  "materialization": null,
+  "type": "exposure"
+ }
+]

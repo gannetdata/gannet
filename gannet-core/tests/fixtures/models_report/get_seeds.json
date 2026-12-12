@@ -1,0 +1,26 @@
+[
+ {
+  "name": "countries",
+  "unique_id": "seed.shop.countries",
+  "database_name": "Warehouse",
+  "schema_name": "Shop",
+  "table_name": "Countries",
+  "owners": "[]",
+  "tags": "[]",
+  "package_name": "shop",
+  "description": "",
+  "full_path": "seeds\\ref\\countries.csv"
+ },
+ {
+  "name": "No_Database",
+  "unique_id": "seed.shop.no_database",
+  "database_name": null,
+  "schema_name": "Shop",
+  "table_name": "No_Database",
+  "owners": "[]",
+  "tags": "[]",
+  "package_name": "shop",
+  "description": "",
+  "full_path": null
+ }
+]

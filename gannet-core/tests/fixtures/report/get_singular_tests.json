@@ -1,0 +1,16 @@
+[
+ {
+  "unique_id": "test.shop.totals_match",
+  "name": "totals_match",
+  "package_name": "shop",
+  "original_path": "tests\\money\\totals_match.sql",
+  "tags": "[\"finance\", \"money\"]"
+ },
+ {
+  "unique_id": "test.shop.no_refunds",
+  "name": "no_refunds",
+  "package_name": "shop",
+  "original_path": "tests/no_refunds.sql",
+  "tags": null
+ }
+]

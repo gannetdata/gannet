@@ -1,0 +1,32 @@
+{
+ "account": "acme",
+ "key": "bWFkZS11cCBrZXkgZm9yIHRlc3Rz",
+ "requests": [
+  {
+   "method": "PUT",
+   "path": "/acme/reports/team/r%201.html",
+   "length": 6,
+   "kind": "text/html",
+   "headers": {
+    "x-ms-blob-type": "BlockBlob",
+    "x-ms-version": "2026-10-06",
+    "x-ms-date": "Tue, 08 Dec 2026 14:34:12 GMT",
+    "x-ms-client-request-id": "6fd71c79-f314-11f1-8e2f-a0afbd6c1a5a"
+   },
+   "authorization": "SharedKey acme:4vnvsJFIhx1tZoJKHHKuWA6WevMOXOCJWzH+yfWuhnk="
+  },
+  {
+   "method": "PUT",
+   "path": "/acme/reports/index.html",
+   "length": 0,
+   "kind": "",
+   "headers": {
+    "x-ms-copy-source": "http://127.0.0.1:62538/acme/reports/team/r%201.html",
+    "x-ms-version": "2026-10-06",
+    "x-ms-date": "Tue, 08 Dec 2026 14:34:12 GMT",
+    "x-ms-client-request-id": "6fd9b78e-f314-11f1-865c-a0afbd6c1a5a"
+   },
+   "authorization": "SharedKey acme:LnZUJNU6NGg6/BBk6+ekaZqYavhyOVPQjtArMUN50Mk="
+  }
+ ]
+}

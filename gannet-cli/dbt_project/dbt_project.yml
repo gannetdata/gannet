@@ -1,0 +1,25 @@
+# Changed by Gannet Observability. Apache-2.0, see NOTICE.
+name: "gannet_cli"
+version: "1.0.0"
+config-version: 2
+
+profile: "gannet"
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+dispatch:
+  - macro_namespace: gannet
+    search_order: ["gannet_cli", "gannet"]
+
+vars:
+  gn_cli_run: true
+
+models:
+  gannet_cli:
+    +file_format: "{{ 'delta' if target.type in ['spark', 'fabricspark'] else none }}"
+
+quoting:
+  database: "{{ env_var('DATABASE_QUOTING', 'True' if target.type == 'bigquery' else 'None') | as_native }}"
+  schema: "{{ env_var('SCHEMA_QUOTING', 'True' if target.type == 'bigquery' else 'None') | as_native }}"
+  identifier: "{{ env_var('IDENTIFIER_QUOTING', 'True' if target.type == 'bigquery' else 'None') | as_native }}"

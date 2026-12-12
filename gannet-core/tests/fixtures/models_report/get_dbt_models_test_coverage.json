@@ -1,0 +1,15 @@
+[
+ {
+  "model_unique_id": "model.shop.orders",
+  "column_tests": 3,
+  "table_tests": 1
+ },
+ {
+  "model_unique_id": null,
+  "column_tests": 0,
+  "table_tests": 1
+ },
+ {
+  "model_unique_id": "model.shop.daily"
+ }
+]

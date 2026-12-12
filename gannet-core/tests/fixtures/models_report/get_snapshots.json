@@ -1,0 +1,23 @@
+[
+ {
+  "name": "orders_history",
+  "unique_id": "snapshot.shop.orders_history",
+  "database_name": "Warehouse",
+  "schema_name": "Shop",
+  "table_name": "Orders_History",
+  "owners": "[]",
+  "tags": "[]",
+  "package_name": "shop",
+  "description": "",
+  "full_path": "snapshots/orders_history.sql",
+  "materialization": "snapshot",
+  "meta": "{\"owner\": \"@a\"}",
+  "depends_on_macros": "[]",
+  "depends_on_nodes": "[]",
+  "path": "orders_history.sql",
+  "patch_path": null,
+  "generated_at": "2026-12-01 10:00:00",
+  "unique_key": "id",
+  "incremental_strategy": null
+ }
+]
