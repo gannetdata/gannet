@@ -29,17 +29,19 @@ const PAGE: &str = include_str!(concat!(env!("OUT_DIR"), "/report.html"));
 
 const USAGE: &str = "\
 Usage:
-  gannet report --package <folder> [options]
-  gannet send-report --package <folder> <where to send it> [options]
-  gannet monitor --package <folder> [options]
+  gannet report [options]
+  gannet send-report <where to send it> [options]
+  gannet monitor [options]
   gannet listen [options] -- <your dbt command>
-  gannet debug --package <folder> [options]
-  gannet run-operation upload-source-freshness --package <folder> --project-dir <folder> [options]
-  gannet run-operation upload-column-lineage --package <folder> --project-dir <folder> [options]
+  gannet debug [options]
+  gannet run-operation upload-source-freshness --project-dir <folder> [options]
+  gannet run-operation upload-column-lineage --project-dir <folder> [options]
 
 Anonymous usage statistics are sent; GANNET_SEND_ANONYMOUS_USAGE_STATS=False turns them off.
 
---package is the folder of the Gannet dbt package. Every command but listen also takes:
+Every command but listen also takes:
+  --package <folder>        a folder of the Gannet dbt package, default: GANNET_PACKAGE. With
+                            neither, it is downloaded once, which needs git
   --profiles-dir <folder>   where profiles.yml is (dbt's own default if left out)
   --profile-target <name>   the target to use in the `gannet` profile
   --dbt <program>           default: GANNET_DBT, else `dbt`
@@ -219,7 +221,7 @@ enum Task {
 }
 
 struct Options {
-    package: PathBuf,
+    package: Option<PathBuf>,
     profiles_dir: Option<PathBuf>,
     target: Option<String>,
     dbt: String,
@@ -398,11 +400,6 @@ fn options(mut args: impl Iterator<Item = String>) -> Result<Options, String> {
         return Err(format!("the dbt command is missing, after --\n\n{USAGE}"));
     }
     let home = || env::var_os("USERPROFILE").or_else(|| env::var_os("HOME"));
-    let package = match (&task, package) {
-        (Task::Listen { .. }, _) => PathBuf::new(),
-        (_, Some(package)) => package,
-        (_, None) => return Err(format!("--package is missing\n\n{USAGE}")),
-    };
     Ok(Options {
         package,
         profiles_dir,
@@ -488,7 +485,7 @@ fn run(options: Options, tracking: &mut Tracking) -> Result<ExitCode, Box<dyn Er
         options.profiles_dir.as_deref(),
         options.target,
     )?;
-    dbt.prepare(&options.package)?;
+    dbt.prepare(options.package.as_deref())?;
     match options.task {
         Task::Report(report) => make_report(&dbt, report, sending, start, tracking),
         Task::Monitor(monitor) => monitor::run(&dbt, *monitor, ready.ok_or("not checked")?, tracking),
@@ -706,6 +703,7 @@ mod tests {
         assert_eq!(sent.days_back, 7);
         assert!(given(&["report", "--package", "p", "--days-back", "x"]).is_err());
         assert!(given(&["report", "--colour", "red"]).is_err());
+        assert!(given(&["report", "--work-dir", "w"]).is_ok(), "the package is downloaded then");
         assert!(given(&["send"]).is_err());
     }
 

@@ -65,6 +65,10 @@ const HELPER_PROJECT: &[(&str, &str)] = files![
 const DBT_UTILS: &str = r#"  - package: dbt-labs/dbt_utils
     version: [">=0.8.0", "<0.9.0"]
 "#;
+/// The Gannet dbt package downloaded when no folder is given: the release this program works with.
+const DOWNLOADED: &str = r#"  - git: "https://github.com/gannetdata/dbt-gannet.git"
+    revision: v0.1.0
+"#;
 const NOT_COPIED: &[&str] = &[
     "integration_tests",
     ".github",
@@ -98,10 +102,12 @@ impl Dbt {
         })
     }
 
-    pub fn prepare(&self, package: &Path) -> Result<(), Box<dyn Error>> {
-        let package = absolute(package)?;
-        if !package.join("dbt_project.yml").is_file() {
-            return Err(format!("{} is not a dbt package", package.display()).into());
+    /// Sets up the work folder: Gannet's own dbt project, with the Gannet package from `package` or
+    /// downloaded.
+    pub fn prepare(&self, package: Option<&Path>) -> Result<(), Box<dyn Error>> {
+        let package = package.map(absolute).transpose()?;
+        if let Some(folder) = package.as_deref().filter(|folder| !folder.join("dbt_project.yml").is_file()) {
+            return Err(format!("{} is not a dbt package", folder.display()).into());
         }
         let ours = fs::read_to_string(self.work_dir.join("dbt_project.yml"));
         if ours.is_ok_and(|text| !text.contains("name: \"gannet_cli\"")) {
@@ -116,6 +122,13 @@ impl Dbt {
             fs::create_dir_all(path.parent().unwrap_or(&self.work_dir))?;
             fs::write(path, text)?;
         }
+        match package {
+            Some(package) => self.use_folder(&package),
+            None => self.download(),
+        }
+    }
+
+    fn use_folder(&self, package: &Path) -> Result<(), Box<dyn Error>> {
         let list = self.work_dir.join("packages.yml");
         let packages = self.work_dir.join("dbt_packages");
         let ready = packages.join("dbt_utils").is_dir()
@@ -129,8 +142,38 @@ impl Dbt {
         if installed.exists() {
             fs::remove_dir_all(&installed)?;
         }
-        copy(&package, &installed, NOT_COPIED)?;
-        fs::write(&list, packages_yml(&package))?;
+        copy(package, &installed, NOT_COPIED)?;
+        fs::write(&list, packages_yml(package))?;
+        self.forget_lock()?;
+        Ok(())
+    }
+
+    fn download(&self) -> Result<(), Box<dyn Error>> {
+        let list = self.work_dir.join("packages.yml");
+        let packages = self.work_dir.join("dbt_packages");
+        let installed = packages.join("gannet");
+        let wanted = format!("packages:\n{DOWNLOADED}{DBT_UTILS}");
+        let ready = installed.join("dbt_project.yml").is_file()
+            && packages.join("dbt_utils").is_dir()
+            && fs::read_to_string(&list).is_ok_and(|old| old == wanted);
+        if ready {
+            return Ok(());
+        }
+        if installed.exists() {
+            fs::remove_dir_all(&installed)?;
+        }
+        self.forget_lock()?;
+        fs::write(&list, wanted)?;
+        eprintln!("Downloading the Gannet dbt package (first run only)...");
+        self.run(&["deps"]).map_err(|error| {
+            // So that the next run tries again.
+            let _ = fs::remove_file(&list);
+            format!("{error}\nDownloading the Gannet dbt package needs git and the network. Or give --package.")
+        })?;
+        Ok(())
+    }
+
+    fn forget_lock(&self) -> std::io::Result<()> {
         let lock = self.work_dir.join("package-lock.yml");
         if lock.exists() {
             fs::remove_file(lock)?;

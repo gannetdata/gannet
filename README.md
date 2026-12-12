@@ -121,15 +121,22 @@ this repo as a built file, `gannet-cli/page/report.html`; the source it is built
    dbt test
    ```
 
-4. Add a profile named `gannet` to your `profiles.yml`. Copy your own output and change only the schema (or
-   dataset) to the one the package made, normally `<your schema>_gannet`.
-
-5. Make the report. `--package` is the folder of the package: `dbt_packages/gannet` if you added it with `git:`,
-   or `../dbt-gannet` if you use a clone:
+4. Add a profile named `gannet` to your `profiles.yml`. This prints one, when run in your dbt project:
 
    ```
-   gannet report --package dbt_packages/gannet
+   dbt run-operation gannet.generate_gannet_cli_profile
    ```
+
+   Copy what it prints into `profiles.yml`, and fill in anything in angle brackets, such as `<PASSWORD>`.
+
+5. Make the report:
+
+   ```
+   gannet report
+   ```
+
+   The first time, `gannet` downloads its own copy of the package, which needs git. To use a folder you
+   already have, such as `dbt_packages/gannet`, give `--package <folder>` or set `GANNET_PACKAGE`.
 
 Before you use it on a real warehouse, know what it does there: the package adds a schema with about 30
 tables and views, adds a step at the start and end of every dbt run and test, and saves up to 5 failing
