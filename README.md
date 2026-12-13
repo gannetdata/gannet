@@ -56,11 +56,18 @@ Run `gannet` with no arguments to see every option.
 
 ## Get it
 
-You do not need Rust. Download the file for your system from the
+You do not need Rust or Python. Download the file for your system from the
 [Releases](https://github.com/gannetdata/gannet/releases) page, unpack it and run `gannet`:
 `gannet-windows-x64.zip`, `gannet-mac-apple.tar.gz`, `gannet-mac-intel.tar.gz`, `gannet-linux-x64.tar.gz` or
 `gannet-linux-arm64.tar.gz`. The programs are not signed, so Windows or Mac may warn about a file
 downloaded in a browser.
+
+If you already have Python, you can install the same program with `pip` or `uv` instead:
+
+```
+pip install gannet-observability        # one of the two
+uv tool install gannet-observability
+```
 
 The **Build** workflow (Actions tab) makes these files for Windows, Mac (Apple and Intel chips) and Linux (x86
 and ARM), and adds them to a release when a version is tagged.
@@ -149,8 +156,8 @@ holds your SQL, table names and those sample rows: treat it like your data.
 
 ## Contributing
 
-Contributions are welcome, see the [contribution guidelines](CONTRIBUTING.md). To report a security problem, see the
-[security policy](SECURITY.md).
+Contributions are welcome, see the [contribution guidelines](https://github.com/gannetdata/gannet/blob/main/CONTRIBUTING.md). To report a security problem, see the
+[security policy](https://github.com/gannetdata/gannet/blob/main/SECURITY.md).
 
 ## Licence
 

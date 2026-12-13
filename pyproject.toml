@@ -1,0 +1,27 @@
+# The package for pip and uv. There is no Python code here: maturin builds the Rust
+# program in gannet-cli/ and puts it in a wheel, which pip copies onto the computer.
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "gannet-observability"
+description = "Data observability reports and alerts for dbt projects"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD-PARTY-NOTICES.txt"]
+requires-python = ">=3.8"
+dynamic = ["version"]  # from gannet-cli/Cargo.toml
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Rust",
+  "Topic :: Database",
+]
+
+[project.urls]
+Repository = "https://github.com/gannetdata/gannet"
+
+[tool.maturin]
+bindings = "bin"
+manifest-path = "gannet-cli/Cargo.toml"

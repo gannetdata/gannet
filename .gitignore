@@ -1,6 +1,7 @@
 /.local/
 /demo/gannet_social/target/
 /target-test/
+/dist/
 gannet_output.json
 gannet_report.html
 logs/

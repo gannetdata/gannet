@@ -56,17 +56,26 @@ jobs:
           rustup default stable
           rustup target add ${{ matrix.target }}
 
-      - name: Build the program
+      - uses: actions/setup-python@v7
+        if: runner.os != 'Linux'
+        with:
+          python-version: "3.12"
+
+      - name: Build the program, and its package for pip and uv
         shell: bash
         env:
           IMAGE: ${{ matrix.image }}
         run: |
           build="cargo build --release --locked --target ${{ matrix.target }} --manifest-path gannet-cli/Cargo.toml"
+          wheel="-m maturin build --release --locked --target ${{ matrix.target }} --out dist"
           if [ -n "$IMAGE" ]; then
+            python=/opt/python/cp312-cp312/bin/python
             docker run --rm -v "$PWD:/work" -w /work "$IMAGE" bash -c \
-              "curl -sSfL https://sh.rustup.rs | sh -s -- -y --profile minimal && . \$HOME/.cargo/env && $build"
+              "curl -sSfL https://sh.rustup.rs | sh -s -- -y --profile minimal && . \$HOME/.cargo/env && $build && $python -m pip install --quiet maturin==1.16.0 && $python $wheel --compatibility manylinux_2_28"
           else
             $build
+            python -m pip install --quiet maturin==1.16.0
+            python $wheel
           fi
 
       - name: Tests
@@ -98,6 +107,13 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheel-${{ matrix.name }}
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 7
+
   try:
     name: Try the built files (${{ matrix.name }})
     needs: [plan, build]
@@ -124,6 +140,25 @@ jobs:
           echo "$said" | head -8
           echo "$said" | grep -q "gannet report"
 
+      - uses: actions/download-artifact@v8
+        with:
+          name: wheel-${{ matrix.name }}
+          path: wheel
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: The package installs with pip and runs
+        shell: bash
+        run: |
+          python -m venv venv
+          if [ "$RUNNER_OS" = Windows ]; then bin=venv/Scripts; else bin=venv/bin; fi
+          "$bin/python" -m pip install --quiet wheel/*.whl
+          said=$("$bin/gannet" 2>&1 || true)
+          echo "$said" | head -8
+          echo "$said" | grep -q "gannet report"
+
       - name: The Gannet dbt package
         id: package
         continue-on-error: true
@@ -131,11 +166,6 @@ jobs:
         with:
           repository: gannetdata/dbt-gannet
           path: dbt-gannet
-
-      - uses: actions/setup-python@v7
-        if: steps.package.outcome == 'success'
-        with:
-          python-version: "3.12"
 
       - name: A real report from the demo project (DuckDB, dbt 1.x)
         if: steps.package.outcome == 'success'
@@ -179,3 +209,22 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --title "Gannet ${GITHUB_REF_NAME#v}" \
             --generate-notes
+
+  # On a version tag: upload the packages to PyPI, for pip and uv. PyPI trusts this workflow
+  # in the "pypi" environment, so there is no password or token. Wheels only, no source archive.
+  pypi:
+    name: Publish to PyPI
+    needs: [build, try]
+    if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: wheel-*
+          path: dist
+          merge-multiple: true
+
+      - uses: pypa/gh-action-pypi-publish@release/v1
