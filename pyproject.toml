@@ -5,7 +5,7 @@ requires = ["maturin>=1.16,<2"]
 build-backend = "maturin"
 
 [project]
-name = "gannet-observability"
+name = "gannetdata"
 description = "Data observability reports and alerts for dbt projects"
 readme = "README.md"
 license = "Apache-2.0"

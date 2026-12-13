@@ -65,8 +65,8 @@ downloaded in a browser.
 If you already have Python, you can install the same program with `pip` or `uv` instead:
 
 ```
-pip install gannet-observability        # one of the two
-uv tool install gannet-observability
+pip install gannetdata        # one of the two
+uv tool install gannetdata
 ```
 
 The **Build** workflow (Actions tab) makes these files for Windows, Mac (Apple and Intel chips) and Linux (x86
