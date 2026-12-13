@@ -48,6 +48,9 @@ pub struct ModelRuns {
     last_exec_time: f64,
     median_exec_time: f64,
     compiled_code: Option<String>,
+    /// What dbt said when the last run failed.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    message: Option<String>,
     last_generated_at: String,
     exec_time_change_rate: f64,
     pub(crate) totals: RunTotals,
@@ -311,6 +314,7 @@ struct RunRow {
     status: String,
     execution_time: f64,
     compiled_code: Option<String>,
+    message: Option<String>,
     full_refresh: Option<bool>,
     materialization: Option<String>,
     generated_at: String,
@@ -329,6 +333,7 @@ fn model_runs(json: &str) -> Result<(Vec<ModelRuns>, Keyed<Totals>), BadRows> {
             status: required(row, "status")?,
             execution_time: number(row, "execution_time")?.ok_or_else(|| bad("execution_time"))?,
             compiled_code: optional(row, "compiled_code")?,
+            message: optional(row, "message")?,
             full_refresh: flag(row, "full_refresh")?,
             materialization: optional(row, "materialization")?,
             generated_at: full_iso(&required(row, "generated_at")?),
@@ -379,6 +384,9 @@ fn model_runs(json: &str) -> Result<(Vec<ModelRuns>, Keyed<Totals>), BadRows> {
             last_exec_time: last.execution_time,
             median_exec_time: median,
             compiled_code: last.compiled_code.clone(),
+            message: matches!(last.status.as_str(), "error" | "fail")
+                .then(|| last.message.clone())
+                .flatten(),
             last_generated_at: last.generated_at.clone(),
             exec_time_change_rate: change,
             totals: RunTotals { errors, success },

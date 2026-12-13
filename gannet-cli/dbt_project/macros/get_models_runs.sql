@@ -21,6 +21,7 @@
             full_refresh,
             materialization,
             case when invocations_rank_index = 1 then compiled_code else NULL end as compiled_code,
+            case when invocations_rank_index = 1 then message else NULL end as message,
             generated_at
         from model_runs
         where {{ gannet.gn_datediff(gannet.gn_cast_as_timestamp('generated_at'), gannet.gn_current_timestamp(), 'day') }} < {{ days_back }}
